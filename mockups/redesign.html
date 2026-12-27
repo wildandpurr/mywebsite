@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wild and Purr - proposed homepage (mockup)</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#282526;
+  --pink:#f9b5c8;      /* the pink inside the artwork */
+  --brand-pink:#f7b4cb; /* the site token, kept for accents */
+  --cream:#fff9ef;
+  --sage:#dde9c7;
+  --lilac:#e8def5;
+  --butter:#fff0b8;
+  --clay:#f0dfcd;
+  --rule:rgba(40,37,38,.16);
+  --muted:rgba(40,37,38,.74);
+  --field:var(--cream);
+  --panel:#ffffff;
+  --hero-wash:var(--pink);
+  --type:"Fredoka","Inter",sans-serif;
+}
+body[data-variant="a"]{
+  --field:var(--pink);
+  --panel:var(--cream);
+  --hero-wash:var(--pink);
+  --muted:rgba(40,37,38,.82);
+}
+body[data-variant="a"] .hero-art{box-shadow:none}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--field);color:var(--ink);
+  font-family:var(--type);font-size:18px;line-height:1.62;font-weight:400;
+  -webkit-font-smoothing:antialiased;transition:background-color .3s ease;
+}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(1080px,100% - 48px);margin-inline:auto}
+
+/* mock chrome, not part of the design */
+.chrome{
+  position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:12px;
+  align-items:center;justify-content:space-between;
+  padding:10px 24px;background:rgba(40,37,38,.92);color:#fff9ef;
+  font-family:var(--type);font-size:14px;
+}
+.chrome b{font-weight:500}
+.chrome a{color:#fff9ef;opacity:.9;text-decoration:none;border-bottom:1px solid rgba(255,249,239,.35)}
+.chrome a:hover{opacity:1}
+.switch{display:flex;gap:6px;align-items:center}
+.switch button{
+  font:inherit;color:#fff9ef;background:rgba(255,249,239,.14);
+  border:1px solid rgba(255,249,239,.28);border-radius:999px;padding:5px 12px;cursor:pointer;
+}
+.switch button[aria-pressed="true"]{background:#fff9ef;color:#282526;border-color:#fff9ef}
+
+.eyebrow{
+  margin:0 0 12px;font-weight:500;font-size:14px;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--muted);
+}
+
+/* hero */
+.hero{padding:64px 0 0}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:52px;align-items:center}
+.hero h1{
+  margin:0 0 18px;font-weight:700;font-size:clamp(29px,3.6vw,46px);
+  line-height:1.1;letter-spacing:-.03em;text-wrap:balance;
+}
+.lede{margin:0 0 28px;font-size:clamp(18px,1.5vw,20px);line-height:1.55;max-width:36ch}
+.btn{
+  font:inherit;font-size:15px;font-weight:500;border-radius:999px;padding:15px 24px;
+  border:1px solid transparent;cursor:pointer;
+  transition:filter .15s ease,transform .15s ease;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.btn--primary{background:var(--ink);color:#fff}
+.btn--primary:hover{background:#000}
+.btn--ghost{background:#fff;border-color:transparent;color:var(--ink);
+  box-shadow:0 6px 18px rgba(40,37,38,.10);
+  display:inline-flex;align-items:center;gap:9px}
+.btn--ghost svg{width:17px;height:17px;flex:none}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:26px}
+a.btn{text-decoration:none}
+.micro{margin:14px 0 0;font-size:14px;color:var(--muted);max-width:42ch}
+.micro a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
+.hero-art{border-radius:26px;overflow:hidden;background:var(--hero-wash);aspect-ratio:4/3;
+  box-shadow:0 22px 54px rgba(40,37,38,.16)}
+.hero-art img{width:100%;height:100%;object-fit:cover}
+
+section.block{padding:76px 0 0}
+
+/* authors */
+.authors{display:grid;grid-template-columns:1fr 1fr;gap:44px 52px;margin-top:26px}
+.author{border-top:1px solid var(--rule);padding-top:22px}
+.author h2{margin:0 0 14px;font-weight:500;font-size:clamp(23px,2.4vw,30px);letter-spacing:-.02em;line-height:1.15}
+.author p{margin:0;max-width:38ch}
+.solo{margin-top:26px;border-top:1px solid var(--rule);padding-top:22px;max-width:660px}
+.solo h2{margin:0 0 14px;font-weight:500;font-size:clamp(23px,2.4vw,30px);letter-spacing:-.02em;line-height:1.15}
+.solo p{margin:0;max-width:44ch}
+
+/* tags */
+.tagchips{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.tagchip{
+  font-size:15px;font-weight:400;padding:9px 16px;border-radius:999px;
+  background:var(--panel);border:1px solid var(--rule);white-space:nowrap;
+}
+
+/* links */
+.group{margin-top:38px}
+.group-head{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;margin-bottom:14px}
+.group h3{margin:0;font-weight:500;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.group-note{margin:0;font-size:16px;color:var(--muted)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tile{
+  display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-height:118px;
+  padding:20px;border-radius:18px;background:var(--tile);text-decoration:none;
+  transition:transform .15s ease,filter .15s ease;
+}
+.tile:hover{transform:translateY(-2px);filter:brightness(.98)}
+.tile:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.tile-ic{
+  width:25px;height:25px;background-color:var(--ink);
+  -webkit-mask:var(--ic) no-repeat center/contain;mask:var(--ic) no-repeat center/contain;
+}
+.tile-label{font-size:16px;line-height:1.28;letter-spacing:-.01em}
+
+/* colophon */
+.colophon{margin-top:88px;padding:44px 0 0;border-top:1px solid var(--rule)}
+.signoff{margin:0 0 16px;font-weight:500;font-size:clamp(22px,2.4vw,28px);letter-spacing:-.01em}
+.legal{
+  margin:34px 0 0;padding:18px 0 52px;border-top:1px solid var(--rule);
+  font-size:14px;letter-spacing:.02em;color:var(--muted);
+  display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;align-items:center;
+}
+.legal button{
+  font:inherit;letter-spacing:inherit;color:var(--ink);background:none;border:0;
+  border-bottom:1px solid var(--rule);padding:0;cursor:pointer;
+}
+.legal button:hover{border-color:var(--ink)}
+
+/* appendix */
+.appendix{background:var(--panel);padding:60px 0}
+.appendix h2{margin:0 0 8px;font-weight:500;font-size:25px;letter-spacing:-.02em}
+.appendix h3{margin:34px 0 10px;font-weight:500;font-size:13px;letter-spacing:.11em;text-transform:uppercase}
+.appendix p,.appendix li{font-size:16px;line-height:1.62}
+.appendix ol,.appendix ul{margin:0;padding-left:22px}
+.appendix li{margin-bottom:8px}
+.appendix code{font-size:14px;background:rgba(40,37,38,.06);padding:1px 5px;border-radius:4px}
+.note-inline{
+  font-size:10px;letter-spacing:.1em;text-transform:uppercase;background:var(--butter);
+  padding:2px 7px;border-radius:999px;vertical-align:2px;
+}
+
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:28px}
+  .authors{grid-template-columns:1fr;gap:32px}
+  .hero{padding-top:40px}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:620px){
+  body{font-size:17px}
+  .wrap{width:calc(100% - 32px)}
+  section.block{padding-top:52px}
+  .tiles{grid-template-columns:minmax(0,1fr)}
+  .colophon{margin-top:60px}
+  .tagchip{font-size:14px;padding:8px 13px}
+}
+@media print{.chrome,.wp-share{display:none}}
+</style>
+</head>
+<body data-variant="a">
+<div class="chrome">
+  <span><b>Mockup v3</b> &middot; proposed homepage, not live. Notes at the end.</span>
+  <span class="switch" role="group" aria-label="Colour direction">
+    <button type="button" data-variant-btn="a" aria-pressed="true">Pink field</button>
+    <button type="button" data-variant-btn="b" aria-pressed="false">Cream field</button>
+    <a href="#notes">Notes</a>
+  </span>
+</div>
+
+<main>
+  <header class="hero wrap">
+    <div class="hero-grid">
+      <div>
+        <h1>Books, music and collaborations.</h1>
+        <p class="lede">Welcome to Wild and Purr &mdash; home to our independent productions.
+          Have a look around &mdash; the first things are taking shape, and you are early.</p>
+        <div class="hero-actions">
+          <a class="btn btn--primary" href="https://www.tiktok.com/@wildandpurr2026"
+             target="_blank" rel="noopener noreferrer">Follow us on TikTok</a>
+          <button class="btn btn--ghost" type="button" data-open-share><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.4 10.7 15.6 6.3M8.4 13.3 15.6 17.7"/></svg> Share this website</button>
+        </div>
+      </div>
+      <figure class="hero-art">
+        <img src="/assets/images/Cobalt-Pink-Turkish-Van-Wild-and-Purr.svg" alt="Wild and Purr cat logo and wordmark">
+      </figure>
+    </div>
+  </header>
+
+  <section class="block wrap" id="authors">
+    <p class="eyebrow">Meet our authors</p>
+    <div class="authors"><div class="author" id="author-sofia-tina-graf"><h2>Sofia Tina Graf</h2><p>Sofia Tina Graf is an activity book author. Her first book, the beginning of a new collection, is coming soon.</p></div><div class="author" id="author-achim-vincent-rei"><h2>Achim Vincent Rei</h2><p>Achim Vincent Rei creates books exploring history, Christianity, and sports.</p></div></div>
+  </section>
+
+  <section class="block wrap" id="collaboration">
+    <p class="eyebrow">A special collaboration</p>
+    <div class="solo">
+      <h2>Fruits Thursdays</h2>
+      <p>A collaborative series exploring work and personal development &mdash; currently
+        in the works.</p>
+    </div>
+  </section>
+
+  <section class="block wrap" id="music">
+    <p class="eyebrow">Our music studio</p>
+    <div class="solo">
+      <h2>Mirildan Meltem Studio</h2>
+      <p>The musical side of our creative world.</p>
+    </div>
+  </section>
+
+  <section class="block wrap" id="tags">
+    <p class="eyebrow">Our hashtags</p>
+    <div class="tagchips"><span class="tagchip">#WildandPurr</span><span class="tagchip">#SofiaTinaGraf</span><span class="tagchip">#HiddenInTheEverydayBook</span><span class="tagchip">#WordSearchBook</span><span class="tagchip">#MirildanMeltemStudio</span><span class="tagchip">#AchimRei</span><span class="tagchip">#FromAdventToCandlemas</span><span class="tagchip">#CatholicTraditions</span><span class="tagchip">#ColoringBook</span><span class="tagchip">#FruitThursdays</span></div>
+  </section>
+
+  <section class="block wrap" id="more">
+    <p class="eyebrow">More from Wild and Purr</p>
+    <section class="group"><div class="group-head"><h3>Our social media</h3><p class="group-note">Our channels are new. Follow along as content starts to appear.</p></div><div class="tiles"><a class="tile" href="https://www.tiktok.com/@wildandpurr2026" aria-label="Wild and Purr on TikTok" style="--tile:#EFEBE9;--ic:url(&#x27;data:image/svg+xml,&lt;svg display=&quot;block&quot; role=&quot;presentation&quot; viewBox=&quot;0 0 16 16&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;path d=&quot;M 7.301 0.013 C 8.174 0 9.041 0.007 9.907 0 C 9.961 1.02 10.327 2.06 11.074 2.78 C 11.821 3.52 12.874 3.86 13.901 3.973 L 13.901 6.66 C 12.941 6.627 11.974 6.427 11.101 6.013 C 10.721 5.84 10.367 5.62 10.021 5.393 C 10.014 7.34 10.027 9.287 10.007 11.227 C 9.954 12.16 9.647 13.087 9.107 13.853 C 8.234 15.133 6.721 15.967 5.167 15.993 C 4.214 16.047 3.261 15.787 2.447 15.307 C 1.101 14.513 0.154 13.06 0.014 11.5 C 0.001 11.167 -0.006 10.833 0.007 10.507 C 0.127 9.24 0.754 8.027 1.727 7.2 C 2.834 6.24 4.381 5.78 5.827 6.053 C 5.841 7.04 5.801 8.027 5.801 9.013 C 5.141 8.8 4.367 8.86 3.787 9.26 C 3.367 9.533 3.047 9.953 2.881 10.427 C 2.741 10.767 2.781 11.14 2.787 11.5 C 2.947 12.593 4.001 13.513 5.121 13.413 C 5.867 13.407 6.581 12.973 6.967 12.34 C 7.094 12.12 7.234 11.893 7.241 11.633 C 7.307 10.44 7.281 9.253 7.287 8.06 C 7.294 5.373 7.281 2.693 7.301 0.013&quot; fill=&quot;var(--t829wi, rgb(0,0,0))&quot;/&gt;&lt;/svg&gt;&#x27;)"><span class="tile-ic" aria-hidden="true"></span><span class="tile-label">TikTok · Wild and Purr</span></a><a class="tile" href="https://www.tiktok.com/@sofiatinagraf" aria-label="Sofia Tina Graf on TikTok" style="--tile:#E1D4F9;--ic:url(&#x27;data:image/svg+xml,&lt;svg display=&quot;block&quot; role=&quot;presentation&quot; viewBox=&quot;0 0 16 16&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;path d=&quot;M 7.301 0.013 C 8.174 0 9.041 0.007 9.907 0 C 9.961 1.02 10.327 2.06 11.074 2.78 C 11.821 3.52 12.874 3.86 13.901 3.973 L 13.901 6.66 C 12.941 6.627 11.974 6.427 11.101 6.013 C 10.721 5.84 10.367 5.62 10.021 5.393 C 10.014 7.34 10.027 9.287 10.007 11.227 C 9.954 12.16 9.647 13.087 9.107 13.853 C 8.234 15.133 6.721 15.967 5.167 15.993 C 4.214 16.047 3.261 15.787 2.447 15.307 C 1.101 14.513 0.154 13.06 0.014 11.5 C 0.001 11.167 -0.006 10.833 0.007 10.507 C 0.127 9.24 0.754 8.027 1.727 7.2 C 2.834 6.24 4.381 5.78 5.827 6.053 C 5.841 7.04 5.801 8.027 5.801 9.013 C 5.141 8.8 4.367 8.86 3.787 9.26 C 3.367 9.533 3.047 9.953 2.881 10.427 C 2.741 10.767 2.781 11.14 2.787 11.5 C 2.947 12.593 4.001 13.513 5.121 13.413 C 5.867 13.407 6.581 12.973 6.967 12.34 C 7.094 12.12 7.234 11.893 7.241 11.633 C 7.307 10.44 7.281 9.253 7.287 8.06 C 7.294 5.373 7.281 2.693 7.301 0.013&quot; fill=&quot;var(--t829wi, rgb(0,0,0))&quot;/&gt;&lt;/svg&gt;&#x27;)"><span class="tile-ic" aria-hidden="true"></span><span class="tile-label">TikTok · Sofia Tina Graf</span></a><a class="tile" href="https://www.youtube.com/@MirildanMeltemStudio" aria-label="Mirildan Meltem Studio on YouTube" style="--tile:#FFF4B5;--ic:url(&#x27;data:image/svg+xml,&lt;svg display=&quot;block&quot; role=&quot;presentation&quot; viewBox=&quot;0 0 16 16&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;path d=&quot;M 15.665 1.761 C 15.481 1.068 14.942 0.526 14.251 0.337 C 13.003 0 8 0 8 0 C 8 0 2.997 0 1.749 0.337 C 1.058 0.526 0.519 1.068 0.335 1.761 C 0 3.017 0 5.637 0 5.637 C 0 5.637 0 8.257 0.335 9.513 C 0.519 10.205 1.058 10.748 1.749 10.937 C 2.997 11.273 8 11.273 8 11.273 C 8 11.273 13.003 11.273 14.251 10.937 C 14.943 10.748 15.482 10.205 15.666 9.513 C 16 8.257 16 5.637 16 5.637 C 16 5.637 16 3.017 15.665 1.761 M 6.363 8.015 L 6.363 3.258 L 10.545 5.637 Z&quot; fill=&quot;var(--t829wi, rgb(0,0,0))&quot;/&gt;&lt;/svg&gt;&#x27;)"><span class="tile-ic" aria-hidden="true"></span><span class="tile-label">YouTube · Our music channel</span></a><a class="tile" href="#" aria-label="Wild and Purr on Instagram" style="--tile:#EFEBE9;--ic:url(&#x27;data:image/svg+xml,&lt;svg display=&quot;block&quot; role=&quot;presentation&quot; viewBox=&quot;0 0 24 24&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;g fill=&quot;none&quot; stroke=&quot;var(--t829wi, rgb(0,0,0))&quot; stroke-width=&quot;2&quot;&gt;&lt;rect x=&quot;2&quot; y=&quot;2&quot; width=&quot;20&quot; height=&quot;20&quot; rx=&quot;5.5&quot;/&gt;&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;4.2&quot;/&gt;&lt;/g&gt;&lt;circle cx=&quot;17.4&quot; cy=&quot;6.6&quot; r=&quot;1.3&quot; fill=&quot;var(--t829wi, rgb(0,0,0))&quot;/&gt;&lt;/svg&gt;&#x27;)"><span class="tile-ic" aria-hidden="true"></span><span class="tile-label">Instagram · Wild and Purr</span></a><a class="tile" href="#" aria-label="Sofia Tina Graf on Instagram" style="--tile:#E1D4F9;--ic:url(&#x27;data:image/svg+xml,&lt;svg display=&quot;block&quot; role=&quot;presentation&quot; viewBox=&quot;0 0 24 24&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;g fill=&quot;none&quot; stroke=&quot;var(--t829wi, rgb(0,0,0))&quot; stroke-width=&quot;2&quot;&gt;&lt;rect x=&quot;2&quot; y=&quot;2&quot; width=&quot;20&quot; height=&quot;20&quot; rx=&quot;5.5&quot;/&gt;&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;4.2&quot;/&gt;&lt;/g&gt;&lt;circle cx=&quot;17.4&quot; cy=&quot;6.6&quot; r=&quot;1.3&quot; fill=&quot;var(--t829wi, rgb(0,0,0))&quot;/&gt;&lt;/svg&gt;&#x27;)"><span class="tile-ic" aria-hidden="true"></span><span class="tile-label">Instagram · Sofia Tina Graf</span></a><a class="tile" href="#" aria-label="Mirildan Meltem Studio on Instagram" style="--tile:#FFF4B5;--ic:url(&#x27;data:image/svg+xml,&lt;svg display=&quot;block&quot; role=&quot;presentation&quot; viewBox=&quot;0 0 24 24&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;g fill=&quot;none&quot; stroke=&quot;var(--t829wi, rgb(0,0,0))&quot; stroke-width=&quot;2&quot;&gt;&lt;rect x=&quot;2&quot; y=&quot;2&quot; width=&quot;20&quot; height=&quot;20&quot; rx=&quot;5.5&quot;/&gt;&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;4.2&quot;/&gt;&lt;/g&gt;&lt;circle cx=&quot;17.4&quot; cy=&quot;6.6&quot; r=&quot;1.3&quot; fill=&quot;var(--t829wi, rgb(0,0,0))&quot;/&gt;&lt;/svg&gt;&#x27;)"><span class="tile-ic" aria-hidden="true"></span><span class="tile-label">Instagram · Mirildan Meltem Studio</span></a><a class="tile" href="https://uk.pinterest.com/wildandpurr/" aria-label="Wild and Purr on Pinterest" style="--tile:#EFEBE9;--ic:url(&#x27;data:image/svg+xml,&lt;svg display=&quot;block&quot; role=&quot;presentation&quot; viewBox=&quot;0 0 24 24&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;path d=&quot;M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z&quot; fill=&quot;var(--t829wi, rgb(0,0,0))&quot;/&gt;&lt;/svg&gt;&#x27;)"><span class="tile-ic" aria-hidden="true"></span><span class="tile-label">Pinterest · Wild and Purr</span></a></div></section><section class="group"><div class="group-head"><h3>Our shops</h3><p class="group-note">Ko-fi is open now. The shops go live when the first titles do.</p></div><div class="tiles"><a class="tile" href="https://ko-fi.com/wildandpurr" aria-label="Support Wild and Purr on Ko-fi" style="--tile:#F0DFCD;--ic:url(&#x27;data:image/svg+xml,&lt;svg display=&quot;block&quot; role=&quot;presentation&quot; viewBox=&quot;0 0 24 24&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;path d=&quot;M 0 5.516 C 0 3.238 1.404 1.196 3.532 0.381 C 5.659 -0.435 8.068 0.146 9.591 1.84 C 9.697 1.954 9.845 2.018 10 2.018 C 10.155 2.018 10.303 1.954 10.409 1.84 C 11.927 0.135 14.343 -0.453 16.475 0.364 C 18.607 1.181 20.011 3.233 20 5.516 C 20 7.806 18.5 9.516 17 11.016 L 11.508 16.329 C 11.131 16.762 10.586 17.012 10.012 17.016 C 9.438 17.02 8.89 16.776 8.508 16.348 L 3 11.016 C 1.5 9.516 0 7.816 0 5.516&quot; fill=&quot;var(--t829wi, rgb(0,0,0))&quot;/&gt;&lt;/svg&gt;&#x27;)"><span class="tile-ic" aria-hidden="true"></span><span class="tile-label">Ko-fi · Support our creative world</span></a><a class="tile" href="#" aria-label="Wild and Purr on Amazon" style="--tile:#EFEBE9;--ic:url(&#x27;data:image/svg+xml,&lt;svg display=&quot;block&quot; role=&quot;presentation&quot; viewBox=&quot;0 0 24 24&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;g fill=&quot;none&quot; stroke=&quot;var(--t829wi, rgb(0,0,0))&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M6.5 8h11l.9 11.5H5.6L6.5 8Z&quot;/&gt;&lt;path d=&quot;M9.5 8V6.2a2.5 2.5 0 0 1 5 0V8&quot;/&gt;&lt;/g&gt;&lt;/svg&gt;&#x27;)"><span class="tile-ic" aria-hidden="true"></span><span class="tile-label">Amazon · Wild and Purr</span></a><a class="tile" href="#" aria-label="Sofia Tina Graf’s author page on Amazon" style="--tile:#E1D4F9;--ic:url(&#x27;data:image/svg+xml,&lt;svg display=&quot;block&quot; role=&quot;presentation&quot; viewBox=&quot;0 0 24 24&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;g fill=&quot;none&quot; stroke=&quot;var(--t829wi, rgb(0,0,0))&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M6.5 8h11l.9 11.5H5.6L6.5 8Z&quot;/&gt;&lt;path d=&quot;M9.5 8V6.2a2.5 2.5 0 0 1 5 0V8&quot;/&gt;&lt;/g&gt;&lt;/svg&gt;&#x27;)"><span class="tile-ic" aria-hidden="true"></span><span class="tile-label">Amazon · Sofia Tina Graf&#x27;s author page</span></a><a class="tile" href="#" aria-label="Wild and Purr on Bookvaib" style="--tile:#EFEBE9;--ic:url(&#x27;data:image/svg+xml,&lt;svg display=&quot;block&quot; role=&quot;presentation&quot; viewBox=&quot;0 0 24 24&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;g fill=&quot;none&quot; stroke=&quot;var(--t829wi, rgb(0,0,0))&quot; stroke-width=&quot;2&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M12 7C9.5 5.2 6.5 4.6 4 5V18c2.5-.4 5.5.2 8 2&quot;/&gt;&lt;path d=&quot;M12 7c2.5-1.8 5.5-2.4 8-2V18c-2.5-.4-5.5.2-8 2&quot;/&gt;&lt;path d=&quot;M12 7v13&quot;/&gt;&lt;/g&gt;&lt;/svg&gt;&#x27;)"><span class="tile-ic" aria-hidden="true"></span><span class="tile-label">Bookvaib · Wild and Purr</span></a><a class="tile" href="#" aria-label="Sofia Tina Graf on Bookvaib" style="--tile:#E1D4F9;--ic:url(&#x27;data:image/svg+xml,&lt;svg display=&quot;block&quot; role=&quot;presentation&quot; viewBox=&quot;0 0 24 24&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;g fill=&quot;none&quot; stroke=&quot;var(--t829wi, rgb(0,0,0))&quot; stroke-width=&quot;2&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M12 7C9.5 5.2 6.5 4.6 4 5V18c2.5-.4 5.5.2 8 2&quot;/&gt;&lt;path d=&quot;M12 7c2.5-1.8 5.5-2.4 8-2V18c-2.5-.4-5.5.2-8 2&quot;/&gt;&lt;path d=&quot;M12 7v13&quot;/&gt;&lt;/g&gt;&lt;/svg&gt;&#x27;)"><span class="tile-ic" aria-hidden="true"></span><span class="tile-label">Bookvaib · Sofia Tina Graf</span></a></div></section><section class="group"><div class="group-head"><h3>Our partners</h3></div><div class="tiles"><a class="tile" href="https://www.tiktok.com/@fruitthursdays" aria-label="Fruits Thursdays on TikTok" style="--tile:#DDE9C7;--ic:url(&#x27;data:image/svg+xml,&lt;svg display=&quot;block&quot; role=&quot;presentation&quot; viewBox=&quot;0 0 16 16&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;path d=&quot;M 7.301 0.013 C 8.174 0 9.041 0.007 9.907 0 C 9.961 1.02 10.327 2.06 11.074 2.78 C 11.821 3.52 12.874 3.86 13.901 3.973 L 13.901 6.66 C 12.941 6.627 11.974 6.427 11.101 6.013 C 10.721 5.84 10.367 5.62 10.021 5.393 C 10.014 7.34 10.027 9.287 10.007 11.227 C 9.954 12.16 9.647 13.087 9.107 13.853 C 8.234 15.133 6.721 15.967 5.167 15.993 C 4.214 16.047 3.261 15.787 2.447 15.307 C 1.101 14.513 0.154 13.06 0.014 11.5 C 0.001 11.167 -0.006 10.833 0.007 10.507 C 0.127 9.24 0.754 8.027 1.727 7.2 C 2.834 6.24 4.381 5.78 5.827 6.053 C 5.841 7.04 5.801 8.027 5.801 9.013 C 5.141 8.8 4.367 8.86 3.787 9.26 C 3.367 9.533 3.047 9.953 2.881 10.427 C 2.741 10.767 2.781 11.14 2.787 11.5 C 2.947 12.593 4.001 13.513 5.121 13.413 C 5.867 13.407 6.581 12.973 6.967 12.34 C 7.094 12.12 7.234 11.893 7.241 11.633 C 7.307 10.44 7.281 9.253 7.287 8.06 C 7.294 5.373 7.281 2.693 7.301 0.013&quot; fill=&quot;var(--t829wi, rgb(0,0,0))&quot;/&gt;&lt;/svg&gt;&#x27;)"><span class="tile-ic" aria-hidden="true"></span><span class="tile-label">TikTok · Fruits Thursdays</span></a></div></section>
+  </section>
+
+  <footer class="colophon wrap">
+    <p class="signoff">Made for curious hearts.</p>
+    <p class="legal">
+      <span>&copy; 2026 Wild and Purr</span>
+      <span>wildandpurr.com &middot; <button type="button" data-open-share>Share this website</button></span>
+    </p>
+  </footer>
+
+  <section class="appendix" id="notes">
+    <div class="wrap">
+      <h2>Notes on this mockup</h2>
+      <p>Version 3. Everything here is a proposal, nothing is wired to the live page.</p>
+
+      <h3>What changed in this version</h3>
+      <ul>
+        <li><b>One typeface.</b> Fredoka throughout. The serif was my idea, and it was what made
+          the page busy &mdash; it is gone.</li>
+        <li><b>The hero is your copy.</b> &ldquo;Books, music and collaborations&rdquo;, then
+          &ldquo;Welcome to Wild and Purr &mdash; home to our independent productions.&rdquo;
+          followed by the welcome. The word &ldquo;independent&rdquo; moved from the headline
+          into that sentence, where it now describes the productions rather than the shelf.</li>
+        <li><b>Each statement has one home.</b> The eyebrow &ldquo;independent books and
+          music&rdquo; sat above a headline saying the same thing, and the colophon said it a
+          third time. All three are gone. &ldquo;Independent&rdquo; now appears once, in the
+          welcome.</li>
+        <li><b>The colophon ends on your line.</b> &ldquo;Wild and Purr is an independent
+          production house&rdquo; was the last thing on the page and the most redundant: the
+          headline already says independent, and the site is called Wild and Purr. Removed, so
+          the page closes on &ldquo;Made for curious hearts.&rdquo; and the legal line.</li>
+        <li><b>&ldquo;What we are making&rdquo; is gone.</b> Three rows named Books, Music and
+          Collaborations, directly under a headline naming the same three things. It returns the
+          day there are titles to list, with real names in the rows.</li>
+        <li><b>The author bios are yours, word for word.</b> Sofia&rsquo;s is copied from the live
+          page; Achim&rsquo;s from your brief. An earlier draft of mine invented
+          &ldquo;word searches and hidden pictures, drawn by hand&rdquo;. That was wrong and it is
+          gone.</li>
+        <li><b>The collaboration has its own section</b> after the authors: &ldquo;A special
+          collaboration &mdash; Fruits Thursdays&rdquo;, with your sentence. It sits above the
+          hashtags so a reader meets it as a project, not as one more link tile. The name is
+          &ldquo;Fruits Thursdays&rdquo;, per your brief; the live page and the tile said
+          &ldquo;Fruit&rdquo;, so the tile label is corrected to match. The TikTok handle stays
+          <code>@fruitthursdays</code> &mdash; that is the account&rsquo;s address, not its
+          name.</li>
+        <li><b>The music studio has its own section</b> again, as it does on the live page. The
+          live eyebrow says &ldquo;Meet our music studio&rdquo;, which borrows the language of
+          the author cards for something nobody meets, so it follows the page&rsquo;s own naming
+          instead: &ldquo;Our music studio&rdquo;. One sentence carries it, because the second
+          &mdash; &ldquo;just getting started&rdquo; &mdash; said what the page says three times
+          already.</li>
+        <li><b>&ldquo;Coming soon&rdquo; appears once.</b> It was in three sections &mdash;
+          Sofia&rsquo;s sentence, the collaboration, the studio &mdash; all within one screen of
+          each other, which turns an announcement into a tic. Two trailing clauses are gone, so
+          each section says it its own way: Sofia&rsquo;s &ldquo;coming soon&rdquo; (yours, from
+          the live page), the collaboration &ldquo;in the works&rdquo;.</li>
+        <li><b>No artwork beside the authors.</b> The panels held the wordmark, which said
+          nothing about either writer. The two now sit side by side as text, under one
+          &ldquo;Meet our authors&rdquo; line. The singular &ldquo;meet one of our
+          authors&rdquo; was true when the live page had a single author and became false the
+          moment a second one appeared beside it.</li>
+        <li><b>The email form is gone.</b> One campaign did not justify a list, a consent record
+          and a privacy notice. The hero offers follow and share instead.</li>
+        <li><b>The hashtags keep your heading and nothing else.</b> &ldquo;Our hashtags&rdquo;,
+          then the chips at reading size instead of 13px type in the footer. The explanatory line
+          above them was mine, and it explained what the chips already say.</li>
+        <li><b>Fruits Thursdays sits under &ldquo;Our partners&rdquo;</b>, because that TikTok
+          is theirs, not yours.</li>
+        <li><b>The shops note is your sentence:</b> &ldquo;The shops go live when the first titles
+          do.&rdquo;</li>
+        <li><b>The colophon is trimmed.</b> &ldquo;Set in Fredoka&rdquo; and &ldquo;Illustrations
+          by Wild and Purr&rdquo; are gone: one is a note to typographers, the other credits the
+          site to itself.</li>
+        <li><b>Share appears three times</b> &mdash; hero, floating circle, footer &mdash; so it is
+          never hidden.</li>
+        <li><b>Two pinks, now separated on purpose.</b> Your site token is
+          <code>#f7b4cb</code>; the pink inside the artwork is <code>#f9b5c8</code>. The pink
+          variant uses the artwork&rsquo;s pink for the page, so the illustration sits on the page
+          instead of on a near-miss rectangle.</li>
+        <li><b>Pink is the default</b>, since you asked for it; the cream field is still one
+          click away at the top. The pink is the artwork&rsquo;s own <code>#f9b5c8</code>, so the
+          illustration sits on the page rather than on a panel.</li>
+        <li><b>Ko-fi keeps its original tone, <code>#F0DFCD</code>.</b> Two deeper coffee
+          tones were tried on the pink field and both lost: <code>#E9C6A4</code> became the
+          darkest tile in the grid and read as brown, <code>#F2D6C0</code> separated cleanly but
+          went flat. The original reads best against pink, so it stays exactly as the live
+          stylesheet has it.</li>
+        <li><b>Small text grew, and so did its contrast.</b> The eyebrows were 13px at 70%
+          opacity, the footer 12px, the tile labels and group notes 15px. On the pink field that
+          faded ink measured about 3.7:1 against the background &mdash; under the 4.5:1 that
+          small text needs, which is why it read as barely there. The muted ink is darker on
+          pink, and nothing informational is below 14px now.</li>
+        <li><b>Two solid buttons, inverted.</b> Follow us on TikTok is black with white type;
+          Share this website is white with black type. On the pink field the pair reads as one
+          control with a primary and a secondary half, and both stay legible on cream.</li>
+      </ul>
+
+      <h3>No email list, and what that costs</h3>
+      <p>Dropping the form removes three obligations at once: no provider to pay for, no consent
+        record to keep, and no privacy notice to publish. Nothing to maintain between now and
+        publication day.</p>
+      <p>The cost is that you do not own the audience. On launch you reach whoever happens to see
+        the post, in whatever order the platforms decide &mdash; and a launch is exactly when an
+        owned channel is worth having. Two ways to soften that without collecting addresses:</p>
+      <ul>
+        <li><b>Ko-fi.</b> Followers there get notified when you post, and Ko-fi holds the
+          relationship and the compliance. No list of your own, no notice of your own.</li>
+        <li><b>Pinned post.</b> Keep the release date pinned on TikTok and Instagram. Costs
+          nothing and does most of the work a list would do at this scale.</li>
+      </ul>
+      <p>If a form returns later, it needs the privacy page first &mdash; not after.</p>
+
+      <h3>Copy I wrote, for you to approve or replace</h3>
+      <p>The author bios are not mine: Sofia&rsquo;s is copied word for word from the live page,
+        Achim&rsquo;s from your brief. Everything below is placeholder wording I invented to make
+        the layout readable. Correct any of it, or tell me to cut it.</p>
+      <ul>
+        <li><b>Social note:</b> &ldquo;Our channels are new. Follow along as content starts to
+          appear.&rdquo;</li>
+        <li><b>Shops note, first half:</b> &ldquo;Ko-fi is open now.&rdquo;</li>
+      </ul>
+      <p>Note that &ldquo;coming soon&rdquo; now appears in both author bios, because that is
+        what your sentences say. If you want it thinned, the smallest honest edit is to stop the
+        sentence earlier &mdash; &ldquo;Her first book begins a new collection.&rdquo; and
+        &ldquo;His first titles are in the works.&rdquo; &mdash; but that is your call, not
+        mine.</p>
+
+      <h3>Still open</h3>
+      <ul>
+        <li>Whether the tags should link anywhere, or stay plain chips.</li>
+        <li>Whether Ko-fi followers should be the one &ldquo;tell me&rdquo; channel, and where
+          that invitation goes.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<style data-share-widget>
+.wp-share{position:fixed;right:24px;bottom:24px;z-index:2147483000;display:flex;flex-direction:column;align-items:flex-end;font-family:"Fredoka","Inter",sans-serif;color:#282526}
+.wp-share [hidden]{display:none!important}
+.wp-share-sheet{position:absolute;right:0;bottom:calc(100% + 14px);width:min(304px,calc(100vw - 48px));box-sizing:border-box;background:#fff;border-radius:24px;padding:18px;box-shadow:0 18px 44px rgba(40,37,38,.22);display:flex;flex-direction:column;gap:14px}
+.wp-share-title{margin:0;font-size:13px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;opacity:.55}
+.wp-share-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.wp-share-app{box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:8px;border-radius:16px;padding:12px 4px 10px;background:#f5f2ed;color:#282526;text-decoration:none;font-size:12px;font-weight:500;line-height:1.1;text-align:center;transition:filter .15s ease}
+.wp-share-app:hover{filter:brightness(.96)}
+.wp-share-app:focus-visible,.wp-share-wide-btn:focus-visible{outline:2px solid #282526;outline-offset:2px}
+.wp-share-ico{display:block;width:24px;height:24px;background-color:#282526;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;-webkit-mask-size:contain;mask-size:contain}
+.wp-share-wide{display:flex;flex-direction:column;gap:8px;border-top:1px solid #efece6;padding-top:14px}
+.wp-share-wide-btn{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:10px;border:0;margin:0;border-radius:14px;background:#f5f2ed;color:#282526;font-family:inherit;font-size:15px;font-weight:500;padding:12px 16px;cursor:pointer;-webkit-appearance:none;appearance:none;transition:filter .15s ease}
+.wp-share-wide-btn:hover{filter:brightness(.96)}
+.wp-share-wide-btn .wp-share-ico{width:18px;height:18px}
+.wp-share-fab{box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:56px;height:56px;border:0;margin:0;border-radius:50%;background:#fff;color:#282526;cursor:pointer;box-shadow:0 10px 26px rgba(40,37,38,.22);-webkit-appearance:none;appearance:none;transition:transform .15s ease,box-shadow .15s ease}
+.wp-share-fab:hover{transform:translateY(-1px);box-shadow:0 12px 30px rgba(40,37,38,.26)}
+.wp-share-fab:focus-visible{outline:2px solid #282526;outline-offset:3px}
+.wp-share-fab svg{display:block;width:24px;height:24px;flex:none}
+.wp-share-toast{position:absolute;right:0;bottom:calc(100% + 14px);border-radius:999px;background:#282526;color:#fff;padding:10px 18px;font-size:15px;font-weight:500;box-shadow:0 12px 28px rgba(40,37,38,.22)}
+.wp-share-ico--whatsapp{-webkit-mask-image:url('data:image/svg+xml,<svg display="block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="black" stroke-width="2" stroke-linejoin="round"><path d="M12 2.5a9.5 9.5 0 0 0-8.1 14.4L2.5 21.5l4.7-1.3A9.5 9.5 0 1 0 12 2.5Z"/><path d="M8.6 8.4c-.4 1.6 1.4 5.1 4.4 6.4 1 .4 1.9.5 2.4.1l.7-.9-1.9-1.1-.8.8c-.9-.4-2-1.5-2.4-2.4l.8-.8-1.1-1.9Z" fill="black" stroke="none"/></g></svg>');mask-image:url('data:image/svg+xml,<svg display="block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="black" stroke-width="2" stroke-linejoin="round"><path d="M12 2.5a9.5 9.5 0 0 0-8.1 14.4L2.5 21.5l4.7-1.3A9.5 9.5 0 1 0 12 2.5Z"/><path d="M8.6 8.4c-.4 1.6 1.4 5.1 4.4 6.4 1 .4 1.9.5 2.4.1l.7-.9-1.9-1.1-.8.8c-.9-.4-2-1.5-2.4-2.4l.8-.8-1.1-1.9Z" fill="black" stroke="none"/></g></svg>')}
+.wp-share-ico--telegram{-webkit-mask-image:url('data:image/svg+xml,<svg display="block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="black" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M21 3.6 2.9 10.4l5.9 2.2 2.2 5.9L21 3.6Z"/><path d="M8.8 12.6 21 3.6"/></g></svg>');mask-image:url('data:image/svg+xml,<svg display="block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="black" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M21 3.6 2.9 10.4l5.9 2.2 2.2 5.9L21 3.6Z"/><path d="M8.8 12.6 21 3.6"/></g></svg>')}
+.wp-share-ico--x{-webkit-mask-image:url('data:image/svg+xml,<svg display="block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 3h4.2l4 5.6L17.1 3H20l-6.5 8.2L21 21h-4.2l-4.4-6L7 21H4l7.1-8.7L4 3Zm3.3 1.6L17.9 19.4h.7L8.4 4.6h-1.1Z" fill="black"/></svg>');mask-image:url('data:image/svg+xml,<svg display="block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 3h4.2l4 5.6L17.1 3H20l-6.5 8.2L21 21h-4.2l-4.4-6L7 21H4l7.1-8.7L4 3Zm3.3 1.6L17.9 19.4h.7L8.4 4.6h-1.1Z" fill="black"/></svg>')}
+.wp-share-ico--facebook{-webkit-mask-image:url('data:image/svg+xml,<svg display="block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15.4 8.4h2.6V4.4h-3.2c-2.7 0-4.3 1.7-4.3 4.5v2.2H7.7V15h2.8v7h3.6v-7h2.9l.5-3.9h-3.4V8.9c0-.4.2-.5.9-.5Z" fill="black"/></svg>');mask-image:url('data:image/svg+xml,<svg display="block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15.4 8.4h2.6V4.4h-3.2c-2.7 0-4.3 1.7-4.3 4.5v2.2H7.7V15h2.8v7h3.6v-7h2.9l.5-3.9h-3.4V8.9c0-.4.2-.5.9-.5Z" fill="black"/></svg>')}
+.wp-share-ico--pinterest{-webkit-mask-image:url('data:image/svg+xml,<svg display="block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z" fill="black"/></svg>');mask-image:url('data:image/svg+xml,<svg display="block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z" fill="black"/></svg>')}
+.wp-share-ico--email{-webkit-mask-image:url('data:image/svg+xml,<svg display="block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="black" stroke-width="2" stroke-linejoin="round"><rect x="2.2" y="5" width="19.6" height="14" rx="2.6"/><path d="m3.4 7 8.6 5.8L20.6 7"/></g></svg>');mask-image:url('data:image/svg+xml,<svg display="block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="black" stroke-width="2" stroke-linejoin="round"><rect x="2.2" y="5" width="19.6" height="14" rx="2.6"/><path d="m3.4 7 8.6 5.8L20.6 7"/></g></svg>')}
+.wp-share-ico--link{-webkit-mask-image:url('data:image/svg+xml,<svg display="block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="black" stroke-width="2" stroke-linecap="round"><path d="M10 14 14 10"/><path d="M8.6 11.4 6.9 13a3.6 3.6 0 0 0 5.1 5.1l1.7-1.7"/><path d="M15.4 12.6 17.1 11A3.6 3.6 0 0 0 12 5.9L10.3 7.6"/></g></svg>');mask-image:url('data:image/svg+xml,<svg display="block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="black" stroke-width="2" stroke-linecap="round"><path d="M10 14 14 10"/><path d="M8.6 11.4 6.9 13a3.6 3.6 0 0 0 5.1 5.1l1.7-1.7"/><path d="M15.4 12.6 17.1 11A3.6 3.6 0 0 0 12 5.9L10.3 7.6"/></g></svg>')}
+.wp-share-ico--copy{-webkit-mask-image:url('data:image/svg+xml,<svg display="block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="black" stroke-width="2" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2.6"/><path d="M15.5 6.5A2.5 2.5 0 0 0 13 4H6.5A2.5 2.5 0 0 0 4 6.5V13a2.5 2.5 0 0 0 2.5 2.5"/></g></svg>');mask-image:url('data:image/svg+xml,<svg display="block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="black" stroke-width="2" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2.6"/><path d="M15.5 6.5A2.5 2.5 0 0 0 13 4H6.5A2.5 2.5 0 0 0 4 6.5V13a2.5 2.5 0 0 0 2.5 2.5"/></g></svg>')}
+.wp-share-ico--share{-webkit-mask-image:url('data:image/svg+xml,<svg display="block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.4 10.7 15.6 6.3M8.4 13.3 15.6 17.7"/></g></svg>');mask-image:url('data:image/svg+xml,<svg display="block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.4 10.7 15.6 6.3M8.4 13.3 15.6 17.7"/></g></svg>')}
+@media (max-width:540px){.wp-share{right:16px;bottom:16px}.wp-share-sheet{width:min(304px,calc(100vw - 32px));padding:16px}}
+@media print{.wp-share{display:none}}
+</style>
+<div class="wp-share" data-share-root>
+<div class="wp-share-sheet" id="wp-share-sheet" data-share-panel role="dialog" aria-label="Share this website" hidden>
+<p class="wp-share-title">Share this website</p>
+<div class="wp-share-grid">
+<a class="wp-share-app" href="https://wa.me/?text=Wild%20and%20Purr%20%E2%80%94%20independent%20books%20and%20music%20https://wildandpurr.com" target="_blank" rel="noopener noreferrer"><span class="wp-share-ico wp-share-ico--whatsapp"></span>WhatsApp</a>
+<a class="wp-share-app" href="https://t.me/share/url?url=https://wildandpurr.com&amp;text=Wild%20and%20Purr%20%E2%80%94%20independent%20books%20and%20music" target="_blank" rel="noopener noreferrer"><span class="wp-share-ico wp-share-ico--telegram"></span>Telegram</a>
+<a class="wp-share-app" href="https://twitter.com/intent/tweet?text=Wild%20and%20Purr%20%E2%80%94%20independent%20books%20and%20music&amp;url=https://wildandpurr.com" target="_blank" rel="noopener noreferrer"><span class="wp-share-ico wp-share-ico--x"></span>X</a>
+<a class="wp-share-app" href="https://www.facebook.com/sharer/sharer.php?u=https://wildandpurr.com" target="_blank" rel="noopener noreferrer"><span class="wp-share-ico wp-share-ico--facebook"></span>Facebook</a>
+<a class="wp-share-app" href="https://pinterest.com/pin/create/button/?url=https://wildandpurr.com&amp;description=Wild%20and%20Purr%20%E2%80%94%20independent%20books%20and%20music" target="_blank" rel="noopener noreferrer"><span class="wp-share-ico wp-share-ico--pinterest"></span>Pinterest</a>
+<a class="wp-share-app" href="mailto:?subject=Wild%20and%20Purr&amp;body=Wild%20and%20Purr%20%E2%80%94%20independent%20books%20and%20music%20https://wildandpurr.com"><span class="wp-share-ico wp-share-ico--email"></span>Email</a>
+</div>
+<div class="wp-share-wide">
+<button type="button" class="wp-share-wide-btn" data-share-copy><span class="wp-share-ico wp-share-ico--link"></span>Copy link</button>
+<button type="button" class="wp-share-wide-btn" data-share-caption><span class="wp-share-ico wp-share-ico--copy"></span>Copy caption</button>
+<button type="button" class="wp-share-wide-btn" data-share-native hidden><span class="wp-share-ico wp-share-ico--share"></span>More apps</button>
+</div>
+</div>
+<div class="wp-share-toast" data-share-toast role="status" aria-live="polite" hidden>Link copied!</div>
+<button type="button" class="wp-share-fab" data-share-toggle aria-expanded="false" aria-controls="wp-share-sheet" aria-label="Share this website">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.4 10.7 15.6 6.3M8.4 13.3 15.6 17.7"/></svg>
+</button>
+</div>
+
+<script data-share-widget-js>
+// Floating "Share this website" control. It lives outside the Framer root so
+// hydration never touches it, which is why it can be plain DOM instead of a
+// second copy of React markup.
+(function () {
+  var PAGE_URL = "https://wildandpurr.com";
+  var SHARE_TEXT = "Wild and Purr \u2014 independent books and music";
+  var root = document.querySelector("[data-share-root]");
+  if (!root) return;
+
+  var fab = root.querySelector("[data-share-toggle]");
+  var panel = root.querySelector("[data-share-panel]");
+  var toast = root.querySelector("[data-share-toast]");
+  var nativeButton = root.querySelector("[data-share-native]");
+  var toastTimer;
+
+  if (typeof navigator.share === "function") nativeButton.hidden = false;
+
+  function open() {
+    panel.hidden = false;
+    fab.setAttribute("aria-expanded", "true");
+    var first = panel.querySelector("a, button");
+    if (first) first.focus({ preventScroll: true });
+  }
+
+  function close(returnFocus) {
+    if (panel.hidden) return;
+    panel.hidden = true;
+    fab.setAttribute("aria-expanded", "false");
+    if (returnFocus) fab.focus({ preventScroll: true });
+  }
+
+  function showToast(message) {
+    toast.textContent = message;
+    toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.hidden = true; }, 2600);
+  }
+
+  function writeClipboard(value, done) {
+    var legacy = function () {
+      var field = document.createElement("textarea");
+      field.value = value;
+      field.setAttribute("readonly", "");
+      field.style.position = "fixed";
+      field.style.top = "-1000px";
+      document.body.appendChild(field);
+      field.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      field.remove();
+      done();
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(value).then(done, legacy);
+    } else {
+      legacy();
+    }
+  }
+
+  function copyLink() {
+    writeClipboard(PAGE_URL, function () {
+      close(true);
+      showToast("Link copied!");
+    });
+  }
+
+  // Desktop browsers cannot share into TikTok, YouTube or Instagram, so give
+  // people the caption itself and let them paste it into whichever app.
+  function copyCaption() {
+    writeClipboard(SHARE_TEXT + " " + PAGE_URL, function () {
+      close(true);
+      showToast("Caption copied!");
+    });
+  }
+
+  fab.addEventListener("click", function () {
+    if (panel.hidden) open(); else close(true);
+  });
+
+  root.addEventListener("click", function (event) {
+    if (event.target.closest("[data-share-copy]")) {
+      event.preventDefault();
+      copyLink();
+      return;
+    }
+    if (event.target.closest("[data-share-caption]")) {
+      event.preventDefault();
+      copyCaption();
+      return;
+    }
+    if (event.target.closest("[data-share-native]")) {
+      event.preventDefault();
+      close(false);
+      navigator.share({ title: document.title, text: SHARE_TEXT, url: PAGE_URL })
+        .catch(function (error) {
+          if (error && error.name === "AbortError") return;
+          copyLink();
+        });
+      return;
+    }
+    if (event.target.closest("a.wp-share-app")) close(false);
+  });
+
+  document.addEventListener("click", function (event) {
+    if (!root.contains(event.target)) close(false);
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") close(true);
+  });
+})();
+</script>
+<script>
+(function () {
+  var buttons = document.querySelectorAll('[data-variant-btn]');
+  function set(variant) {
+    document.body.dataset.variant = variant;
+    buttons.forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.variantBtn === variant));
+    });
+  }
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () { set(b.dataset.variantBtn); });
+  });
+
+  document.querySelectorAll('[data-open-share]').forEach(function (b) {
+    b.addEventListener('click', function (event) {
+      event.stopPropagation();
+      var toggle = document.querySelector('[data-share-toggle]');
+      if (toggle) toggle.click();
+    });
+  });
+})();
+</script>
+</body>
+</html>
