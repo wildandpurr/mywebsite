@@ -75,6 +75,15 @@ LINKS = [
     ('amazon',    'Amazon · From Advent to Candlemas',
      'From Advent to Candlemas by Achim Vincent Rei on Amazon',
      'https://www.amazon.com/dp/B0HY11T5VK',           'achim', 'shops'),
+    ('bookvaib',  'Bookvaib · From Advent to Candlemas',
+     'From Advent to Candlemas on Bookvaib',
+     'https://bookvaib.com/marketplace/1127',          'achim', 'shops'),
+    ('bookvaib',  'Bookvaib · Achim Vincent Rei',
+     'Achim Vincent Rei on Bookvaib',
+     'https://bookvaib.com/author/achim-rei',          'achim', 'shops'),
+    ('amazon',    'Amazon · Achim Vincent Rei\u2019s author page',
+     'Achim Vincent Rei\u2019s author page on Amazon',
+     'https://www.amazon.com/author/achim-rei',        'achim', 'shops'),
     ('kofi',      'Ko-fi · Support our creative world',
      'Support Wild and Purr on Ko-fi',
      'https://ko-fi.com/wildandpurr',                  'kofi',  'shops'),
@@ -102,6 +111,8 @@ HIDDEN = {
     'Sofia Tina Graf\u2019s author page on Amazon',
     'Wild and Purr on Bookvaib',
     'Sofia Tina Graf on Bookvaib',
+    # Amazon still answers 404 for this author page, so the tile waits here.
+    'Achim Vincent Rei\u2019s author page on Amazon',
 }
 
 
