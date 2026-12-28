@@ -40,60 +40,156 @@ from pathlib import Path
 # --------------------------------------------------------------------------
 # DATA MODEL - edit this, nothing else.
 #
-# Each entry: (icon, label, aria-label, url, theme)
+# Each entry: (icon, label, aria-label, url, theme, group)
 #   icon  key into ICON_BODIES below
 #   label the visible banner text, reproduced verbatim from the brief
 #   url   a real link, or '#' when no live URL exists yet (clean placeholder)
-#   theme banner background: wp / sofia / studio / kofi
+#   theme banner background: wp / sofia / studio / kofi / fruit
+#   group which heading the tile sits under, see GROUPS
 # --------------------------------------------------------------------------
 LINKS = [
     ('tiktok',    'TikTok · Wild and Purr',
      'Wild and Purr on TikTok',
-     'https://www.tiktok.com/@wildandpurr2026',        'wp'),
+     'https://www.tiktok.com/@wildandpurr2026',        'wp',    'social'),
     ('tiktok',    'TikTok · Sofia Tina Graf',
      'Sofia Tina Graf on TikTok',
-     'https://www.tiktok.com/@sofiatinagraf',          'sofia'),
+     'https://www.tiktok.com/@sofiatinagraf',          'sofia', 'social'),
+    ('tiktok',    'TikTok · Fruit Thursdays',
+     'Fruit Thursdays on TikTok',
+     'https://www.tiktok.com/@fruitthursdays',         'fruit', 'social'),
     ('youtube',   'YouTube · Our music channel',
      'Mirildan Meltem Studio on YouTube',
-     'https://www.youtube.com/@MirildanMeltemStudio',  'studio'),
-    ('kofi',      'Ko-fi · Support our creative world',
-     'Support Wild and Purr on Ko-fi',
-     'https://ko-fi.com/wildandpurr',                  'kofi'),
-    ('amazon',    'Amazon · Wild and Purr – coming soon',
-     'Wild and Purr on Amazon',
-     '#',                                              'wp'),
-    ('amazon',    "Amazon · Sofia Tina Graf's author page – coming soon",
-     'Sofia Tina Graf\u2019s author page on Amazon',
-     '#',                                              'sofia'),
-    ('bookvaib',  'Bookvaib · Wild and Purr – coming soon',
-     'Wild and Purr on Bookvaib',
-     '#',                                              'wp'),
-    ('bookvaib',  'Bookvaib · Sofia Tina Graf – coming soon',
-     'Sofia Tina Graf on Bookvaib',
-     '#',                                              'sofia'),
+     'https://www.youtube.com/@MirildanMeltemStudio',  'studio', 'social'),
     ('instagram', 'Instagram · Wild and Purr',
      'Wild and Purr on Instagram',
-     '#',                                              'wp'),
+     '#',                                              'wp',    'social'),
     ('instagram', 'Instagram · Sofia Tina Graf',
      'Sofia Tina Graf on Instagram',
-     '#',                                              'sofia'),
+     '#',                                              'sofia', 'social'),
     ('instagram', 'Instagram · Mirildan Meltem Studio',
      'Mirildan Meltem Studio on Instagram',
-     '#',                                              'studio'),
+     '#',                                              'studio', 'social'),
     ('pinterest', 'Pinterest · Wild and Purr',
      'Wild and Purr on Pinterest',
-     'https://uk.pinterest.com/wildandpurr/',          'wp'),
+     'https://uk.pinterest.com/wildandpurr/',          'wp',    'social'),
+    ('amazon',    'Amazon · From Advent to Candlemas',
+     'From Advent to Candlemas by Achim Vincent Rei on Amazon',
+     'https://www.amazon.com/dp/B0HY11T5VK',           'achim', 'shops'),
+    ('kofi',      'Ko-fi · Support our creative world',
+     'Support Wild and Purr on Ko-fi',
+     'https://ko-fi.com/wildandpurr',                  'kofi',  'shops'),
+    ('amazon',    'Amazon · Wild and Purr – coming soon',
+     'Wild and Purr on Amazon',
+     '#',                                              'wp',    'shops'),
+    ('amazon',    "Amazon · Sofia Tina Graf's author page – coming soon",
+     'Sofia Tina Graf\u2019s author page on Amazon',
+     '#',                                              'sofia', 'shops'),
+    ('bookvaib',  'Bookvaib · Wild and Purr – coming soon',
+     'Wild and Purr on Bookvaib',
+     '#',                                              'wp',    'shops'),
+    ('bookvaib',  'Bookvaib · Sofia Tina Graf – coming soon',
+     'Sofia Tina Graf on Bookvaib',
+     '#',                                              'sofia', 'shops'),
 ]
 
+# Section headings above the tile grids, in page order. Every link names one.
+GROUPS = [('OUR SOCIAL MEDIA', 'social'), ('OUR SHOPS', 'shops')]
+
 # Banner background per theme. wp/sofia/studio come from the original brief;
-# kofi is the pastel coffee tone requested for the Ko-fi banner.
-BG = {'wp': '#EFEBE9', 'sofia': '#E1D4F9', 'studio': '#FFF4B5', 'kofi': '#F0DFCD'}
+# kofi is the pastel coffee tone requested for the Ko-fi banner; fruit reuses the
+# sage tone of the share button.
+BG = {'wp': '#EFEBE9', 'sofia': '#E1D4F9', 'studio': '#FFF4B5', 'kofi': '#F0DFCD',
+      'fruit': '#DDE9C7', 'achim': '#C3CFEA'}
 
 # The hashtags line sits inside the same hydrated container as the banners, so
 # it is duplicated in the SSR markup and the bundle and must be kept in sync the
 # same way. Edit here, not in the generated files.
 HASHTAGS = ('#WildandPurr #SofiaTinaGraf #HiddenInTheEverydayBook '
-            '#WordSearchBook #MirildanMeltemStudio')
+            '#WordSearchBook #MirildanMeltemStudio '
+            '#AchimRei #FromAdventToCandlemas #CatholicTraditions #ColoringBook '
+            '#FruitThursdays')
+
+# --------------------------------------------------------------------------
+# PAGE SECTIONS - author/collaboration cards below the intro copy.
+#
+# Each card clones the Sofia Tina Graf card (eyebrow "MEET OUR AUTHORS"): same
+# radius, padding, gap and type presets, with its own pastel surface. Only the
+# classes differ, so the markup can be generated for both the SSR document and
+# the bundle.
+#
+# cls: (eyebrow, heading, body) wrapper classes, kept unique per card because
+# tools scripts join the two copies on that class name.
+# bg:  card surface, picked from the site palette.
+# --------------------------------------------------------------------------
+SECTIONS = [
+    {
+        'card': 'framer-avr-card',
+        'name': 'Achim Vincent Rei introduction',
+        'cls': ('framer-avr-eyebrow', 'framer-avr-heading', 'framer-avr-body'),
+        'bg': '#C3CFEA',
+        'eyebrow': 'MEET OUR AUTHORS',
+        'heading': 'Achim Vincent Rei',
+        'body': 'Achim Vincent Rei creates books exploring history, '
+                'Christianity, and sports. His first book, From Advent to '
+                'Candlemas, is out now.',
+        # Amazon serves the current cover at a URL built from the ASIN, so
+        # replacing the cover on the listing updates this image with no rebuild.
+        'cover': ('https://m.media-amazon.com/images/P/B0HY11T5VK.01._SCLZZZZZZZ_.jpg',
+                  'From Advent to Candlemas cover'),
+    },
+    {
+        'card': 'framer-ft-card',
+        'name': 'Fruit Thursdays introduction',
+        'cls': ('framer-ft-eyebrow', 'framer-ft-heading', 'framer-ft-body'),
+        'bg': '#DDE9C7',
+        'eyebrow': 'A SPECIAL COLLABORATION',
+        'heading': 'Fruit Thursdays',
+        'body': 'A collaborative series exploring work and personal '
+                'development - currently in the works and... coming soon.',
+    },
+]
+
+# Eyebrow style, copied verbatim from the Sofia card so every eyebrow is
+# pixel-identical.
+EYEBROW_STYLE = ('--font-selector:R0Y7RnJlZG9rYS01MDA=;'
+                 '--framer-font-family:&quot;Fredoka&quot;, '
+                 '&quot;Fredoka Placeholder&quot;, sans-serif;'
+                 '--framer-font-size:14px;--framer-font-weight:500;'
+                 '--framer-text-color:var(--token-2247b45a-5f37-4997-'
+                 '9599-58aef709c72f)')
+
+# Declarations cloned from the Sofia card (.framer-20rphr) and its three text
+# wrappers, emitted under the new class names with the section's own surface.
+SECTION_CSS = {}
+for _sec in SECTIONS:
+    SECTION_CSS[_sec['card']] = (
+        '{background-color:%s;height:min-content;'
+        'overflow:var(--overflow-clip-fallback,clip);'
+        'will-change:var(--framer-will-change-override,transform);'
+        'border-radius:16px;flex-flow:column;flex:none;'
+        'place-content:flex-start;align-items:flex-start;gap:8px;'
+        'width:100%%;padding:24px;display:flex;position:relative}' % _sec['bg']
+    )
+    if _sec.get('cover'):
+        SECTION_CSS[_sec['card']] = (
+            '{background-color:%s;height:min-content;'
+            'overflow:var(--overflow-clip-fallback,clip);'
+            'will-change:var(--framer-will-change-override,transform);'
+            'border-radius:16px;display:grid;flex:none;'
+            'grid-template-columns:104px minmax(0,1fr);'
+            'column-gap:20px;row-gap:6px;align-content:start;'
+            'width:100%%;padding:24px;position:relative}' % _sec['bg']
+        )
+        SECTION_CSS[_sec['card'] + '-cover'] = (
+            '{grid-area:1/1/4/2;width:100%;height:auto;border-radius:8px;'
+            'display:block;box-shadow:0 6px 18px rgba(40,37,38,.18)}'
+        )
+    for _cls in _sec['cls']:
+        SECTION_CSS[_cls] = (
+            '{white-space:pre-wrap;word-break:break-word;word-wrap:break-word;'
+            'flex:none;width:100%;height:auto;position:relative'
+            + (';grid-column:2' if _sec.get('cover') else '') + '}'
+        )
 
 # --------------------------------------------------------------------------
 # PAGE TEXT - every visible string on the page, keyed by the framer class of the
@@ -117,7 +213,7 @@ TEXT = {
     'framer-planw1': 'Our first chapter is coming soon.',
     'framer-8pkoyt': 'New books are on their way. This is where you\u2019ll find '
                      'our upcoming titles, cover reveals, and release news.',
-    'framer-fefy1v': 'MEET ONE OF OUR AUTHORS',
+    'framer-fefy1v': 'MEET OUR AUTHORS',
     'framer-zkgdkh': 'Sofia Tina Graf',
     'framer-15f34k3': 'Sofia Tina Graf is an activity book author. Her first '
                       'book, the beginning of a new collection, is coming soon.',
@@ -158,9 +254,30 @@ SSR_END = '<div class="framer-18r5lyp" data-framer-name="Our hashtags">'
 BND_FIRST_LABEL = 'Wild and Purr on TikTok'
 BND_END = '/*#__PURE__*/ s(`div`,{className:`framer-18r5lyp`'
 BND_BANNER_START = '/*#__PURE__*/ c(`a`'
-CSS_START = '.framer-lk{'
+CSS_START = '.framer-lkgroup{display:flex'
 CSS_END = '</style><!-- Start of headEnd -->'
 HASHTAGS_PREFIX = '#WildandPurr'
+# Wrapper that turns the individually coloured banners into a tile grid. It is a
+# plain div, emitted identically in the SSR markup and in the bundle.
+TILE_GRID = 'framer-lkgrid'
+BND_GRID_START = '/*#__PURE__*/ s(`div`,{className:`%s`,children:[' % TILE_GRID
+# One wrapper per heading: eyebrow plus its grid. Also mirrored in both copies.
+TILE_GROUP = 'framer-lkgroup'
+GROUP_EYEBROW = 'framer-lkeyebrow'
+BND_GROUP_START = ('/*#__PURE__*/ s(`div`,{className:`%s`,"data-framer-name":`'
+                   % TILE_GROUP)
+# Same declarations as EYEBROW_STYLE, in the bundle's object-literal form.
+EYEBROW_PROPS_JS = ('dir:`auto`,style:{"--font-selector":`R0Y7RnJlZG9rYS01MDA=`,'
+                    '"--framer-font-family":`"Fredoka", "Fredoka Placeholder", '
+                    'sans-serif`,"--framer-font-size":`14px`,'
+                    '"--framer-font-weight":`500`,"--framer-text-color":'
+                    '`var(--token-2247b45a-5f37-4997-9599-58aef709c72f)`},'
+                    'className:`framer-text`')
+# The generated section cards are inserted immediately above the music studio
+# card, i.e. below the Sofia card they clone.
+SSR_SECTION_AT = '<div class="framer-67gjt9"'
+BND_SECTION_AT = '/*#__PURE__*/ s(`div`,{className:`framer-67gjt9`'
+BND_COMPONENT = '/*#__PURE__*/ s('
 
 # Filled by main() with the managed strings as they currently appear on disk.
 OLD_TEXT = {}
@@ -178,7 +295,8 @@ def mask_uri(body):
     return "url('data:image/svg+xml,%s')" % body
 
 
-def ssr_banner(icon, label, aria_label, url, theme):
+def ssr_banner(link):
+    icon, label, aria_label, url, theme, _group = link
     target = '' if url == '#' else ' target="_blank" rel="noopener noreferrer"'
     return (
         '<a aria-label="%s" class="framer-lk framer-lk--%s" href="%s"%s>'
@@ -191,7 +309,8 @@ def ssr_banner(icon, label, aria_label, url, theme):
     ) % (aria_label, theme, url, target, icon, label)
 
 
-def bundle_banner(icon, label, aria_label, url, theme):
+def bundle_banner(link):
+    icon, label, aria_label, url, theme, _group = link
     target = '' if url == '#' else ',target:`_blank`,rel:`noopener noreferrer`'
     return (
         '/*#__PURE__*/ c(`a`,{"aria-label":`%s`,'
@@ -206,14 +325,124 @@ def bundle_banner(icon, label, aria_label, url, theme):
     ) % (aria_label, theme, url, target, icon, label)
 
 
+def ssr_eyebrow(title):
+    return (
+        '<div class="%s" data-framer-component-type="RichTextContainer"'
+        ' style="transform:none">'
+        '<p dir="auto" style="%s" class="framer-text">%s</p></div>'
+    ) % (GROUP_EYEBROW, EYEBROW_STYLE, title)
+
+
+def ssr_groups():
+    parts = []
+    for title, key in GROUPS:
+        tiles = ''.join(ssr_banner(l) for l in LINKS if l[5] == key)
+        parts.append(
+            '<div class="%s" data-framer-name="%s">%s'
+            '<div class="%s">%s</div></div>'
+            % (TILE_GROUP, title.title(), ssr_eyebrow(title), TILE_GRID, tiles))
+    return ''.join(parts)
+
+
+def bundle_groups():
+    parts = []
+    for title, key in GROUPS:
+        tiles = ','.join(bundle_banner(l) for l in LINKS if l[5] == key)
+        parts.append(
+            '/*#__PURE__*/ s(`div`,{className:`%s`,"data-framer-name":`%s`,'
+            'children:[/*#__PURE__*/ s(`div`,{className:`%s`,'
+            '"data-framer-component-type":`RichTextContainer`,'
+            'style:{transform:`none`},children:/*#__PURE__*/ s(`p`,{%s,'
+            'children:`%s`})}),/*#__PURE__*/ s(`div`,{className:`%s`,'
+            'children:[%s]})]})'
+            % (TILE_GROUP, title.title(), GROUP_EYEBROW, EYEBROW_PROPS_JS,
+               title, TILE_GRID, tiles))
+    return ','.join(parts)
+
+
+def ssr_section(sec):
+    eyebrow, heading, body = sec['cls']
+    cover = ''
+    if sec.get('cover'):
+        cover = ('<img class="%s" src="%s" alt="%s" loading="lazy"'
+                 ' decoding="async">' % (sec['card'] + '-cover', sec['cover'][0],
+                                         _escape_html(sec['cover'][1])))
+    return (
+        '<div class="%s" data-framer-name="%s">%s'
+        '<div class="%s" data-framer-component-type="RichTextContainer"'
+        ' style="transform:none">'
+        '<p dir="auto" style="%s" class="framer-text">%s</p></div>'
+        '<div class="%s" data-framer-component-type="RichTextContainer"'
+        ' style="transform:none">'
+        '<h2 class="framer-text framer-styles-preset-hw1bwg"'
+        ' data-styles-preset="NBsWxSKYh" dir="auto">%s</h2></div>'
+        '<div class="%s" data-framer-component-type="RichTextContainer"'
+        ' style="transform:none">'
+        '<p class="framer-text framer-styles-preset-ett894"'
+        ' data-styles-preset="F4MC6C3X_" dir="auto"'
+        ' style="--framer-text-alignment:start">%s</p></div></div>'
+    ) % (sec['card'], sec['name'], cover, eyebrow, EYEBROW_STYLE,
+         _escape_html(sec['eyebrow']), heading, _escape_html(sec['heading']),
+         body, _escape_html(sec['body']))
+
+
+def bundle_section(sec):
+    eyebrow, heading, body = sec['cls']
+    text = (
+        '/*#__PURE__*/ c(v,{__fromCanvasComponent:!0,children:'
+        '/*#__PURE__*/ c(r,{children:/*#__PURE__*/ c(`%s`,{%s,children:`%s`})}),'
+        'className:`%s`,fonts:[`%s`],verticalAlignment:`top`,'
+        'withExternalLayout:!0})'
+    )
+    eyebrow_props = (
+        'dir:`auto`,style:{"--font-selector":`R0Y7RnJlZG9rYS01MDA=`,'
+        '"--framer-font-family":`"Fredoka", "Fredoka Placeholder", sans-serif`,'
+        '"--framer-font-size":`14px`,"--framer-font-weight":`500`,'
+        '"--framer-text-color":`var(--token-2247b45a-5f37-4997-9599-58aef709c72f)`}'
+    )
+    heading_props = ('className:`framer-styles-preset-hw1bwg`,'
+                     '"data-styles-preset":`NBsWxSKYh`,dir:`auto`')
+    body_props = ('className:`framer-styles-preset-ett894`,'
+                  '"data-styles-preset":`F4MC6C3X_`,dir:`auto`,'
+                  'style:{"--framer-text-alignment":`start`}')
+    cover = ''
+    if sec.get('cover'):
+        cover = ('/*#__PURE__*/ s(`img`,{className:`%s`,src:`%s`,alt:`%s`,'
+                 'loading:`lazy`,decoding:`async`}),'
+                 % (sec['card'] + '-cover', sec['cover'][0], sec['cover'][1]))
+    return (
+        '/*#__PURE__*/ s(`div`,{className:`%s`,"data-framer-name":`%s`,children:['
+        + cover
+        + text % ('p', eyebrow_props, sec['eyebrow'], eyebrow, 'GF;Fredoka-500')
+        + ',' + text % ('h2', heading_props, sec['heading'], heading, 'Inter')
+        + ',' + text % ('p', body_props, sec['body'], body, 'Inter')
+        + ']})'
+    ) % (sec['card'], sec['name'])
+
+
 def css_block():
     rules = [
-        '.framer-lk{box-sizing:border-box;cursor:pointer;height:min-content;'
-        'overflow:var(--overflow-clip-fallback,clip);'
+        # One column per heading: eyebrow above its own tile grid.
+        '.%s{display:flex;flex-flow:column;flex:none;align-items:flex-start;'
+        'gap:12px;width:100%%;position:relative}'
+        '.%s+.%s{margin-top:8px}'
+        '.%s{width:100%%;height:auto;flex:none;position:relative}'
+        % (TILE_GROUP, TILE_GROUP, TILE_GROUP, GROUP_EYEBROW),
+        # Tile grid: banners are square-ish cards instead of full-width rows.
+        '.%s{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));'
+        'gap:20px;width:100%%;align-items:stretch}'
+        '@media (max-width:860px){.%s{grid-template-columns:repeat(2,minmax(0,1fr))}}'
+        '@media (max-width:540px){.%s{grid-template-columns:minmax(0,1fr)}}'
+        % (TILE_GRID, TILE_GRID, TILE_GRID),
+        '.framer-lk{box-sizing:border-box;cursor:pointer;height:100%;'
+        'min-height:132px;overflow:var(--overflow-clip-fallback,clip);'
         'will-change:var(--framer-will-change-override,transform);border-radius:16px;'
-        'display:flex;flex-flow:row;flex:none;place-content:center flex-start;'
-        'align-items:center;gap:20px;width:100%;padding:24px;text-decoration:none;'
-        'position:relative}',
+        'display:flex;flex-flow:column;flex:none;place-content:flex-start;'
+        'align-items:flex-start;justify-content:flex-start;gap:12px;width:100%;'
+        'padding:24px;text-decoration:none;position:relative;'
+        'transition:filter .15s ease}',
+        '.framer-lk:hover{filter:brightness(.97)}',
+        '.framer-lk:focus-visible{outline:2px solid #282526;outline-offset:2px}',
     ]
     for theme, colour in BG.items():
         rules.append('.framer-lk--%s{background-color:%s}' % (theme, colour))
@@ -223,12 +452,19 @@ def css_block():
         '-webkit-mask-position:center;mask-position:center;'
         '-webkit-mask-size:contain;mask-size:contain}',
         '.framer-lkt{white-space:pre-wrap;word-break:break-word;word-wrap:break-word;'
-        'flex:1 0 0;width:1px;height:auto;position:relative}',
+        'flex:none;width:100%;height:auto;position:relative}',
     ])
     for name, body in ICON_BODIES.items():
         uri = mask_uri(body)
         rules.append('.framer-lkic--%s{-webkit-mask-image:%s;mask-image:%s}'
                      % (name, uri, uri))
+    for sec in SECTIONS:
+        keys = (sec['card'],) + sec['cls']
+        if sec.get('cover'):
+            keys += (sec['card'] + '-cover',)
+        for cls in keys:
+            rules.append('.%s,.framer-6x0Cg .%s%s'
+                         % (cls, cls, SECTION_CSS[cls]))
     return ''.join(rules)
 
 
@@ -328,11 +564,51 @@ def replace_ssr(s):
     unique(s, SSR_START, 'SSR first banner')
     unique(s, SSR_END, 'SSR hashtags block')
     start, end = s.index(SSR_START), s.index(SSR_END)
-    return s[:start] + ''.join(ssr_banner(*l) for l in LINKS) + s[end:]
+    # Cut back over the wrappers a previous run left in place, so re-running
+    # replaces them instead of nesting a second set inside the first.
+    while True:
+        prev = max(s.rfind('<div class="%s">' % TILE_GRID, 0, start),
+                   s.rfind('<div class="%s"' % TILE_GROUP, 0, start))
+        if prev < 0:
+            break
+        start = prev
+    return s[:start] + ssr_groups() + s[end:]
+
+
+def replace_sections_ssr(s):
+    """Insert the generated cards above the music studio card. Any block a
+    previous run left there is cut first, so re-running stays idempotent and a
+    copy edit replaces the old card instead of stacking a second one."""
+    unique(s, SSR_SECTION_AT, 'SSR music studio card')
+    at = s.index(SSR_SECTION_AT)
+    starts = [s.rfind('<div class="%s"' % sec['card'], 0, at) for sec in SECTIONS]
+    starts = [x for x in starts if x >= 0]
+    if starts:
+        s = s[:min(starts)] + s[at:]
+        at = s.index(SSR_SECTION_AT)
+    return s[:at] + ''.join(ssr_section(sec) for sec in SECTIONS) + s[at:]
+
+
+def replace_sections_bundle(s):
+    unique(s, BND_SECTION_AT, 'bundle music studio card')
+    at = s.index(BND_SECTION_AT)
+    starts = []
+    for sec in SECTIONS:
+        hit = s.rfind('className:`%s`' % sec['card'], 0, at)
+        if hit >= 0:
+            starts.append(s.rfind(BND_COMPONENT, 0, hit))
+    if starts:
+        s = s[:min(starts)] + s[at:]
+        at = s.index(BND_SECTION_AT)
+    body = ','.join(bundle_section(sec) for sec in SECTIONS)
+    return s[:at] + body + ',' + s[at:]
 
 
 def replace_css(s):
-    unique(s, CSS_START, 'CSS block start')
+    # CSS_START may legitimately appear more than once while repairing a file
+    # that an older run duplicated; every copy sits inside the replaced span.
+    if CSS_START not in s:
+        sys.exit('CSS block start not found')
     unique(s, CSS_END, 'CSS block end')
     start, end = s.index(CSS_START), s.index(CSS_END)
     if start > end:
@@ -348,12 +624,22 @@ def replace_bundle(s):
     start = s.rfind(BND_BANNER_START, 0, s.index(BND_FIRST_LABEL))
     if not (0 <= start < end):
         sys.exit('bundle: could not locate first banner')
-    body = ','.join(bundle_banner(*l) for l in LINKS)
-    return s[:start] + body + ',' + s[end:]
+    # Cut back over the wrappers a previous run left in place (see replace_ssr).
+    while True:
+        prev = max(s.rfind(BND_GRID_START, 0, start),
+                   s.rfind(BND_GROUP_START, 0, start))
+        if prev < 0:
+            break
+        start = prev
+    return s[:start] + bundle_groups() + ',' + s[end:]
 
 
 def update_meta():
-    labels = [l[1] for l in LINKS]
+    # Mirror the page order: each heading followed by the tiles under it.
+    labels = []
+    for title, key in GROUPS:
+        labels.append(title)
+        labels.extend(l[1] for l in LINKS if l[5] == key)
     wanted = set(labels)
     # Map every managed string to its current on-disk value, so the search index
     # can be moved from old -> new without inventing or dropping entries.
@@ -409,11 +695,13 @@ def rename_bundle(old):
 def main():
     # Fail early on a typo in a theme or icon name rather than emitting a banner
     # with no background colour or a blank icon.
-    for icon, label, _aria, _url, theme in LINKS:
+    for icon, label, _aria, _url, theme, group in LINKS:
         if theme not in BG:
             sys.exit('unknown theme %r on %r' % (theme, label))
         if icon not in ICON_BODIES:
             sys.exit('unknown icon %r on %r' % (icon, label))
+        if group not in dict((k, t) for t, k in GROUPS):
+            sys.exit('unknown group %r on %r' % (group, label))
 
     bundle = bundle_path()
     index = INDEX.read_text(encoding='utf-8', newline='')
@@ -425,10 +713,12 @@ def main():
     OLD_TEXT = read_text_on_disk(index, script)
 
     index = replace_ssr(index)
+    index = replace_sections_ssr(index)
     index = replace_css(index)
     index = replace_hashtags_ssr(index)
     index = apply_text_ssr(index)
     script = replace_bundle(script)
+    script = replace_sections_bundle(script)
     script = replace_hashtags_bundle(script)
     script = apply_text_bundle(script)
 
@@ -436,7 +726,8 @@ def main():
     bundle.write_text(script, encoding='utf-8')
     update_meta()
     new_bundle = rename_bundle(bundle)
-    print('banners: %d | bundle: %s' % (len(LINKS), new_bundle.name))
+    print('banners: %d | sections: %d | bundle: %s'
+          % (len(LINKS), len(SECTIONS), new_bundle.name))
 
 
 if __name__ == '__main__':
