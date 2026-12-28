@@ -154,7 +154,7 @@ SECTIONS = [
         'heading': 'Achim Vincent Rei',
         'body': 'Achim Vincent Rei creates books exploring history, '
                 'Christianity, and sports. His first book, From Advent to '
-                'Candlemas, is out now.',
+                'Candlemas, is out on Amazon now.',
         # Amazon serves the current cover at a URL built from the ASIN, so
         # replacing the cover on the listing updates this image with no rebuild.
         'cover': ('https://m.media-amazon.com/images/P/B0HY11T5VK.01._SCLZZZZZZZ_.jpg',
