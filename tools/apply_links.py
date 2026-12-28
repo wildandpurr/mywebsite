@@ -210,9 +210,9 @@ TEXT = {
                      'this website is still under construction. More coming '
                      'soon. We hope you will enjoy it.',
     'framer-o8agl2': 'JUST GETTING STARTED',
-    'framer-planw1': 'Our first chapter is coming soon.',
-    'framer-8pkoyt': 'New books are on their way. This is where you\u2019ll find '
-                     'our upcoming titles, cover reveals, and release news.',
+    'framer-planw1': 'Our first book is live!',
+    'framer-8pkoyt': 'Have a look and let us know what you think and would like '
+                     'to see next.',
     'framer-fefy1v': 'MEET OUR AUTHORS',
     'framer-zkgdkh': 'Sofia Tina Graf',
     'framer-15f34k3': 'Sofia Tina Graf is an activity book author. Her first '
