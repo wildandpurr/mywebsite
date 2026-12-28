@@ -65,8 +65,18 @@ not manage it.
 - `More apps` appears only when `navigator.share` exists and opens the native share
   sheet, falling back to copy when the sheet rejects.
 - Escape and outside clicks close the sheet and return focus to the button.
+- `Share this book` is a `button[data-wp-share-book]` inside the Framer root, so React
+  owns that node and a listener bound to it would not survive hydration. The widget
+  therefore listens on `document` and reads the URL from the button's dataset,
+  sharing the Amazon link or falling back to the clipboard with "Book link copied!".
 
 ## Author / collaboration cards
+Achim's card also carries his book: the cover is an `<a>` to the Amazon listing and
+an `<img>` whose `src` is `m.media-amazon.com/images/P/<ASIN>.01._SCLZZZZZZZ_.jpg`, so
+replacing the cover on the listing updates the site with no rebuild. Below the body
+sits a `Share this book` button (`framer-avr-card-share`), emitted in both copies and
+driven by the delegated handler described under "Share widget".
+
 The Achim Vincent Rei and Fruit Thursdays cards clone the Sofia Tina Graf card
 (`.framer-20rphr`): 16px radius, 24px padding, 8px gap, same type presets, with a
 pastel surface per card from `SECTIONS` (`bg`): Achim is pastel blue `#C3CFEA`,

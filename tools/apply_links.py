@@ -136,6 +136,9 @@ SECTIONS = [
         # replacing the cover on the listing updates this image with no rebuild.
         'cover': ('https://m.media-amazon.com/images/P/B0HY11T5VK.01._SCLZZZZZZZ_.jpg',
                   'From Advent to Candlemas cover'),
+        'book_url': 'https://www.amazon.com/dp/B0HY11T5VK',
+        'share_label': 'Share this book',
+        'share_title': 'From Advent to Candlemas \u2014 Achim Vincent Rei',
     },
     {
         'card': 'framer-ft-card',
@@ -181,8 +184,8 @@ for _sec in SECTIONS:
             'width:100%%;padding:24px;position:relative}' % _sec['bg']
         )
         SECTION_CSS[_sec['card'] + '-cover'] = (
-            '{grid-area:1/1/4/2;width:100%;height:auto;border-radius:8px;'
-            'display:block;box-shadow:0 6px 18px rgba(40,37,38,.18)}'
+            '{grid-area:1/1/5/2;align-self:start;display:block;'
+            'border-radius:8px;box-shadow:0 6px 18px rgba(40,37,38,.18)}'
         )
     for _cls in _sec['cls']:
         SECTION_CSS[_cls] = (
@@ -209,7 +212,7 @@ TEXT = {
                      'creating next. We are just getting started, and much of '
                      'this website is still under construction. More coming '
                      'soon. We hope you will enjoy it.',
-    'framer-o8agl2': 'JUST GETTING STARTED',
+    'framer-o8agl2': 'OUR FIRST RELEASE',
     'framer-planw1': 'Our first book is live!',
     'framer-8pkoyt': 'Have a look and let us know what you think and would like '
                      'to see next.',
@@ -364,9 +367,19 @@ def ssr_section(sec):
     eyebrow, heading, body = sec['cls']
     cover = ''
     if sec.get('cover'):
-        cover = ('<img class="%s" src="%s" alt="%s" loading="lazy"'
-                 ' decoding="async">' % (sec['card'] + '-cover', sec['cover'][0],
-                                         _escape_html(sec['cover'][1])))
+        cover = ('<a class="%s" href="%s" target="_blank"'
+                 ' rel="noopener noreferrer" aria-label="%s">'
+                 '<img src="%s" alt="%s" loading="lazy" decoding="async"></a>'
+                 % (sec['card'] + '-cover', sec['book_url'],
+                    _escape_html(sec['cover'][1]), sec['cover'][0],
+                    _escape_html(sec['cover'][1])))
+    share = ''
+    if sec.get('book_url'):
+        share = ('<button type="button" class="%s" data-wp-share-book="%s"'
+                 ' data-wp-share-title="%s">%s</button>'
+                 % (sec['card'] + '-share', sec['book_url'],
+                    _escape_html(sec['share_title']),
+                    _escape_html(sec['share_label'])))
     return (
         '<div class="%s" data-framer-name="%s">%s'
         '<div class="%s" data-framer-component-type="RichTextContainer"'
@@ -380,10 +393,10 @@ def ssr_section(sec):
         ' style="transform:none">'
         '<p class="framer-text framer-styles-preset-ett894"'
         ' data-styles-preset="F4MC6C3X_" dir="auto"'
-        ' style="--framer-text-alignment:start">%s</p></div></div>'
+        ' style="--framer-text-alignment:start">%s</p></div>%s</div>'
     ) % (sec['card'], sec['name'], cover, eyebrow, EYEBROW_STYLE,
          _escape_html(sec['eyebrow']), heading, _escape_html(sec['heading']),
-         body, _escape_html(sec['body']))
+         body, _escape_html(sec['body']), share)
 
 
 def bundle_section(sec):
@@ -407,17 +420,30 @@ def bundle_section(sec):
                   'style:{"--framer-text-alignment":`start`}')
     cover = ''
     if sec.get('cover'):
-        cover = ('/*#__PURE__*/ s(`img`,{className:`%s`,src:`%s`,alt:`%s`,'
-                 'loading:`lazy`,decoding:`async`}),'
-                 % (sec['card'] + '-cover', sec['cover'][0], sec['cover'][1]))
+        cover = ('/*#__PURE__*/ s(`a`,{className:`%s`,href:`%s`,target:`_blank`,'
+                 'rel:`noopener noreferrer`,"aria-label":`%s`,children:'
+                 '/*#__PURE__*/ s(`img`,{src:`%s`,alt:`%s`,loading:`lazy`,'
+                 'decoding:`async`})})'
+                 % (sec['card'] + '-cover', sec['book_url'], sec['cover'][1],
+                    sec['cover'][0], sec['cover'][1]))
+    share = ''
+    if sec.get('book_url'):
+        share = ('/*#__PURE__*/ s(`button`,{type:`button`,className:`%s`,'
+                 '"data-wp-share-book":`%s`,"data-wp-share-title":`%s`,'
+                 'children:`%s`})'
+                 % (sec['card'] + '-share', sec['book_url'],
+                    sec['share_title'], sec['share_label']))
+    parts = [part for part in (
+        cover,
+        text % ('p', eyebrow_props, sec['eyebrow'], eyebrow, 'GF;Fredoka-500'),
+        text % ('h2', heading_props, sec['heading'], heading, 'Inter'),
+        text % ('p', body_props, sec['body'], body, 'Inter'),
+        share) if part]
     return (
         '/*#__PURE__*/ s(`div`,{className:`%s`,"data-framer-name":`%s`,children:['
-        + cover
-        + text % ('p', eyebrow_props, sec['eyebrow'], eyebrow, 'GF;Fredoka-500')
-        + ',' + text % ('h2', heading_props, sec['heading'], heading, 'Inter')
-        + ',' + text % ('p', body_props, sec['body'], body, 'Inter')
-        + ']})'
-    ) % (sec['card'], sec['name'])
+        % (sec['card'], sec['name'])
+        + ','.join(parts) + ']})'
+    )
 
 
 def css_block():
@@ -465,6 +491,24 @@ def css_block():
         for cls in keys:
             rules.append('.%s,.framer-6x0Cg .%s%s'
                          % (cls, cls, SECTION_CSS[cls]))
+        if sec.get('cover'):
+            rules.append('.%s img{width:100%%;height:auto;display:block}'
+                         % (sec['card'] + '-cover'))
+        if sec.get('book_url'):
+            share = '.' + sec['card'] + '-share'
+            rules.append(
+                '%s{grid-column:2;justify-self:start;align-self:start;'
+                'margin-top:6px;display:inline-flex;align-items:center;gap:8px;'
+                'padding:9px 16px;border:1px solid rgba(40,37,38,.22);'
+                'border-radius:999px;background:rgba(255,255,255,.55);'
+                'color:var(--token-2247b45a-5f37-4997-9599-58aef709c72f);'
+                'font-family:"Fredoka","Fredoka Placeholder",sans-serif;'
+                'font-size:14px;font-weight:500;line-height:1;cursor:pointer;'
+                '-webkit-appearance:none;appearance:none;'
+                'transition:background-color .15s ease}' % share)
+            rules.append('%s:hover{background:rgba(255,255,255,.85)}' % share)
+            rules.append('%s:focus-visible{outline:2px solid currentColor;'
+                         'outline-offset:2px}' % share)
     return ''.join(rules)
 
 
