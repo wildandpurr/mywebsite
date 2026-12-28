@@ -111,8 +111,6 @@ HIDDEN = {
     'Sofia Tina Graf\u2019s author page on Amazon',
     'Wild and Purr on Bookvaib',
     'Sofia Tina Graf on Bookvaib',
-    # Amazon still answers 404 for this author page, so the tile waits here.
-    'Achim Vincent Rei\u2019s author page on Amazon',
 }
 
 
