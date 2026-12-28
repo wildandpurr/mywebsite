@@ -71,11 +71,13 @@ not manage it.
   sharing the Amazon link or falling back to the clipboard with "Book link copied!".
 
 ## Author / collaboration cards
-Achim's card also carries his book: the cover is an `<a>` to the Amazon listing and
-an `<img>` whose `src` is `m.media-amazon.com/images/P/<ASIN>.01._SCLZZZZZZZ_.jpg`, so
-replacing the cover on the listing updates the site with no rebuild. Below the body
-sits a `Share this book` button (`framer-avr-card-share`), emitted in both copies and
-driven by the delegated handler described under "Share widget".
+Achim's card also carries his book: under the bio, a 150px `<a>` to the Amazon listing
+wrapping an `<img>` whose `src` is `m.media-amazon.com/images/P/<ASIN>.01._SCLZZZZZZZ_.jpg`,
+so replacing the cover on the listing updates the site with no rebuild. Keep the cover
+stacked below the copy, not beside it: a two-column card squeezes the text to about
+90px at phone widths. Last in the card is a `Share this book` button
+(`framer-avr-card-share`), emitted in both copies and driven by the delegated handler
+described under "Share widget".
 
 The Achim Vincent Rei and Fruit Thursdays cards clone the Sofia Tina Graf card
 (`.framer-20rphr`): 16px radius, 24px padding, 8px gap, same type presets, with a

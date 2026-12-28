@@ -92,6 +92,23 @@ LINKS = [
      '#',                                              'sofia', 'shops'),
 ]
 
+# Tiles kept in the list but not rendered yet: no live destination exists.
+# Unhide by removing the aria-label here, never by deleting the entry.
+HIDDEN = {
+    'Wild and Purr on Instagram',
+    'Sofia Tina Graf on Instagram',
+    'Mirildan Meltem Studio on Instagram',
+    'Wild and Purr on Amazon',
+    'Sofia Tina Graf\u2019s author page on Amazon',
+    'Wild and Purr on Bookvaib',
+    'Sofia Tina Graf on Bookvaib',
+}
+
+
+def visible_links():
+    return [link for link in LINKS if link[2] not in HIDDEN]
+
+
 # Section headings above the tile grids, in page order. Every link names one.
 GROUPS = [('OUR SOCIAL MEDIA', 'social'), ('OUR SHOPS', 'shops')]
 
@@ -161,6 +178,11 @@ EYEBROW_STYLE = ('--font-selector:R0Y7RnJlZG9rYS01MDA=;'
                  '--framer-text-color:var(--token-2247b45a-5f37-4997-'
                  '9599-58aef709c72f)')
 
+# Elements left in the markup but hidden: the first author card carries the
+# group's "MEET OUR AUTHORS" eyebrow, so the repeat inside the second card is
+# noise. Hiding via CSS keeps the SSR DOM and the bundle byte-identical.
+HIDDEN_CSS = ['.framer-avr-eyebrow']
+
 # Declarations cloned from the Sofia card (.framer-20rphr) and its three text
 # wrappers, emitted under the new class names with the section's own surface.
 SECTION_CSS = {}
@@ -174,24 +196,14 @@ for _sec in SECTIONS:
         'width:100%%;padding:24px;display:flex;position:relative}' % _sec['bg']
     )
     if _sec.get('cover'):
-        SECTION_CSS[_sec['card']] = (
-            '{background-color:%s;height:min-content;'
-            'overflow:var(--overflow-clip-fallback,clip);'
-            'will-change:var(--framer-will-change-override,transform);'
-            'border-radius:16px;display:grid;flex:none;'
-            'grid-template-columns:104px minmax(0,1fr);'
-            'column-gap:20px;row-gap:6px;align-content:start;'
-            'width:100%%;padding:24px;position:relative}' % _sec['bg']
-        )
         SECTION_CSS[_sec['card'] + '-cover'] = (
-            '{grid-area:1/1/5/2;align-self:start;display:block;'
+            '{width:150px;max-width:100%%;height:auto;display:block;'
             'border-radius:8px;box-shadow:0 6px 18px rgba(40,37,38,.18)}'
         )
     for _cls in _sec['cls']:
         SECTION_CSS[_cls] = (
             '{white-space:pre-wrap;word-break:break-word;word-wrap:break-word;'
-            'flex:none;width:100%;height:auto;position:relative'
-            + (';grid-column:2' if _sec.get('cover') else '') + '}'
+            'flex:none;width:100%;height:auto;position:relative}'
         )
 
 # --------------------------------------------------------------------------
@@ -339,7 +351,7 @@ def ssr_eyebrow(title):
 def ssr_groups():
     parts = []
     for title, key in GROUPS:
-        tiles = ''.join(ssr_banner(l) for l in LINKS if l[5] == key)
+        tiles = ''.join(ssr_banner(l) for l in visible_links() if l[5] == key)
         parts.append(
             '<div class="%s" data-framer-name="%s">%s'
             '<div class="%s">%s</div></div>'
@@ -350,7 +362,7 @@ def ssr_groups():
 def bundle_groups():
     parts = []
     for title, key in GROUPS:
-        tiles = ','.join(bundle_banner(l) for l in LINKS if l[5] == key)
+        tiles = ','.join(bundle_banner(l) for l in visible_links() if l[5] == key)
         parts.append(
             '/*#__PURE__*/ s(`div`,{className:`%s`,"data-framer-name":`%s`,'
             'children:[/*#__PURE__*/ s(`div`,{className:`%s`,'
@@ -381,7 +393,7 @@ def ssr_section(sec):
                     _escape_html(sec['share_title']),
                     _escape_html(sec['share_label'])))
     return (
-        '<div class="%s" data-framer-name="%s">%s'
+        '<div class="%s" data-framer-name="%s">'
         '<div class="%s" data-framer-component-type="RichTextContainer"'
         ' style="transform:none">'
         '<p dir="auto" style="%s" class="framer-text">%s</p></div>'
@@ -393,10 +405,10 @@ def ssr_section(sec):
         ' style="transform:none">'
         '<p class="framer-text framer-styles-preset-ett894"'
         ' data-styles-preset="F4MC6C3X_" dir="auto"'
-        ' style="--framer-text-alignment:start">%s</p></div>%s</div>'
-    ) % (sec['card'], sec['name'], cover, eyebrow, EYEBROW_STYLE,
+        ' style="--framer-text-alignment:start">%s</p></div>%s%s</div>'
+    ) % (sec['card'], sec['name'], eyebrow, EYEBROW_STYLE,
          _escape_html(sec['eyebrow']), heading, _escape_html(sec['heading']),
-         body, _escape_html(sec['body']), share)
+         body, _escape_html(sec['body']), cover, share)
 
 
 def bundle_section(sec):
@@ -434,10 +446,10 @@ def bundle_section(sec):
                  % (sec['card'] + '-share', sec['book_url'],
                     sec['share_title'], sec['share_label']))
     parts = [part for part in (
-        cover,
         text % ('p', eyebrow_props, sec['eyebrow'], eyebrow, 'GF;Fredoka-500'),
         text % ('h2', heading_props, sec['heading'], heading, 'Inter'),
         text % ('p', body_props, sec['body'], body, 'Inter'),
+        cover,
         share) if part]
     return (
         '/*#__PURE__*/ s(`div`,{className:`%s`,"data-framer-name":`%s`,children:['
@@ -497,7 +509,7 @@ def css_block():
         if sec.get('book_url'):
             share = '.' + sec['card'] + '-share'
             rules.append(
-                '%s{grid-column:2;justify-self:start;align-self:start;'
+                '%s{align-self:flex-start;'
                 'margin-top:6px;display:inline-flex;align-items:center;gap:8px;'
                 'padding:9px 16px;border:1px solid rgba(40,37,38,.22);'
                 'border-radius:999px;background:rgba(255,255,255,.55);'
@@ -509,6 +521,8 @@ def css_block():
             rules.append('%s:hover{background:rgba(255,255,255,.85)}' % share)
             rules.append('%s:focus-visible{outline:2px solid currentColor;'
                          'outline-offset:2px}' % share)
+    for selector in HIDDEN_CSS:
+        rules.append('%s{display:none}' % selector)
     return ''.join(rules)
 
 
@@ -683,7 +697,7 @@ def update_meta():
     labels = []
     for title, key in GROUPS:
         labels.append(title)
-        labels.extend(l[1] for l in LINKS if l[5] == key)
+        labels.extend(l[1] for l in visible_links() if l[5] == key)
     wanted = set(labels)
     # Map every managed string to its current on-disk value, so the search index
     # can be moved from old -> new without inventing or dropping entries.
@@ -739,7 +753,7 @@ def rename_bundle(old):
 def main():
     # Fail early on a typo in a theme or icon name rather than emitting a banner
     # with no background colour or a blank icon.
-    for icon, label, _aria, _url, theme, group in LINKS:
+    for icon, label, _aria, _url, theme, group in visible_links():
         if theme not in BG:
             sys.exit('unknown theme %r on %r' % (theme, label))
         if icon not in ICON_BODIES:
@@ -771,7 +785,7 @@ def main():
     update_meta()
     new_bundle = rename_bundle(bundle)
     print('banners: %d | sections: %d | bundle: %s'
-          % (len(LINKS), len(SECTIONS), new_bundle.name))
+          % (len(visible_links()), len(SECTIONS), new_bundle.name))
 
 
 if __name__ == '__main__':
