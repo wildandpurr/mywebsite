@@ -39,7 +39,10 @@ Banner labels are kept verbatim; the only titles inside the block are the two
 `GROUPS` headings.
 
 The entries render as pastel tiles, not full-width rows, grouped under two headings
-from `GROUPS`: "OUR SOCIAL MEDIA" (eight tiles) and "OUR SHOPS" (five, Ko-fi first).
+from `GROUPS`: "OUR SOCIAL MEDIA" and "OUR SHOPS" (Ko-fi first). Tiles whose label is
+in the `HIDDEN` set are skipped: they stay in `LINKS` for when a live URL exists, but
+are not rendered. Remove the label from `HIDDEN` to bring one back; never delete the
+entry.
 `replace_ssr()` / `replace_bundle()` emit a `<div class="framer-lkgroup">` per
 heading, holding a `.framer-lkeyebrow` line and its own `<div class="framer-lkgrid">`
 (three columns, dropping to two and then one at 860px / 540px). The wrappers are
