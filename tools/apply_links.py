@@ -72,18 +72,12 @@ LINKS = [
     ('pinterest', 'Pinterest · Wild and Purr',
      'Wild and Purr on Pinterest',
      'https://uk.pinterest.com/wildandpurr/',          'wp',    'social'),
-    ('amazon',    'Amazon · From Advent to Candlemas',
-     'From Advent to Candlemas by Achim Vincent Rei on Amazon',
-     'https://www.amazon.com/dp/B0HY11T5VK',           'achim', 'shops'),
-    ('bookvaib',  'Bookvaib · From Advent to Candlemas',
-     'From Advent to Candlemas on Bookvaib',
-     'https://bookvaib.com/marketplace/1127',          'achim', 'shops'),
-    ('bookvaib',  'Bookvaib · Achim Vincent Rei',
-     'Achim Vincent Rei on Bookvaib',
-     'https://bookvaib.com/author/achim-rei',          'achim', 'shops'),
     ('amazon',    'Amazon · Achim Vincent Rei\u2019s author page',
      'Achim Vincent Rei\u2019s author page on Amazon',
      'https://www.amazon.com/author/achim-rei',        'achim', 'shops'),
+    ('bookvaib',  'Bookvaib · Achim Vincent Rei',
+     'Achim Vincent Rei on Bookvaib',
+     'https://bookvaib.com/author/achim-rei',          'achim', 'shops'),
     ('kofi',      'Ko-fi · Support our creative world',
      'Support Wild and Purr on Ko-fi',
      'https://ko-fi.com/wildandpurr',                  'kofi',  'shops'),
@@ -111,6 +105,9 @@ HIDDEN = {
     'Sofia Tina Graf\u2019s author page on Amazon',
     'Wild and Purr on Bookvaib',
     'Sofia Tina Graf on Bookvaib',
+    # the shops block lists author pages, not single titles
+    'From Advent to Candlemas by Achim Vincent Rei on Amazon',
+    'From Advent to Candlemas on Bookvaib',
 }
 
 
@@ -157,7 +154,7 @@ SECTIONS = [
         'heading': 'Achim Vincent Rei',
         'body': 'Achim Vincent Rei creates books exploring history, '
                 'Christianity, and sports. His first book, From Advent to '
-                'Candlemas, is out now.',
+                'Candlemas, is out on Amazon now.',
         # Amazon serves the current cover at a URL built from the ASIN, so
         # replacing the cover on the listing updates this image with no rebuild.
         'cover': ('https://m.media-amazon.com/images/P/B0HY11T5VK.01._SCLZZZZZZZ_.jpg',
